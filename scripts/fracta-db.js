@@ -9,8 +9,86 @@ const FractaDB = (() => {
     const API_URL = "https://backend-tcc-tv2u.vercel.app";
     const STORAGE_KEY_USUARIOS = "fracta_db_usuarios_v2";
     const STORAGE_KEY_ATIVIDADES = "fracta_db_atividades_v2";
+    const STORAGE_KEY_FOTOS_PERFIL = "fracta_fotos_perfil_v1";
 
     const TURMAS_DISPONIVEIS = ["6º A", "6º B"];
+
+    const MAPA_AVATAR_VERCEL = {
+        "avatar-1": "silas",
+        "avatar-2": "bento",
+        "avatar-3": "clarice",
+        "avatar-4": "martim",
+        "avatar-5": "tadeu",
+        "silas": "silas",
+        "bento": "bento",
+        "clarice": "clarice",
+        "martim": "martim",
+        "tadeu": "tadeu"
+    };
+
+    function normalizarAvatarParaVercel(av) {
+        if (!av || typeof av !== "string" || av.startsWith("data:image/")) return "silas";
+        const limpo = av.replace(/\.svg$/i, "").toLowerCase().trim();
+        return MAPA_AVATAR_VERCEL[limpo] || "silas";
+    }
+
+    function carregarMapaFotosPerfil() {
+        try {
+            if (typeof localStorage !== "undefined") {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY_FOTOS_PERFIL) || "{}") || {};
+            }
+            return JSON.parse(_memoryStorage[STORAGE_KEY_FOTOS_PERFIL] || "{}") || {};
+        } catch {
+            return {};
+        }
+    }
+
+    function salvarMapaFotosPerfil(mapa) {
+        try {
+            const str = JSON.stringify(mapa || {});
+            if (typeof localStorage !== "undefined") {
+                localStorage.setItem(STORAGE_KEY_FOTOS_PERFIL, str);
+            } else {
+                _memoryStorage[STORAGE_KEY_FOTOS_PERFIL] = str;
+            }
+        } catch (e) {
+            console.error("Erro ao salvar foto de perfil no armazenamento local:", e);
+            throw new Error("Espaço de armazenamento local insuficiente para esta imagem.");
+        }
+    }
+
+    function obterFotoPerfilLocal(usuarioOuId) {
+        if (!usuarioOuId) return null;
+        const mapa = carregarMapaFotosPerfil();
+        if (typeof usuarioOuId === "object") {
+            const email = (usuarioOuId.email || "").toLowerCase().trim();
+            if (email && mapa[`email:${email}`]) return mapa[`email:${email}`];
+            if (usuarioOuId.id !== undefined && usuarioOuId.id !== null && mapa[`id:${usuarioOuId.id}`]) {
+                return mapa[`id:${usuarioOuId.id}`];
+            }
+            return usuarioOuId.foto_perfil || null;
+        }
+        const chave = String(usuarioOuId).trim();
+        return mapa[`email:${chave.toLowerCase()}`] || mapa[`id:${chave}`] || null;
+    }
+
+    function salvarFotoPerfilLocal(usuarioOuId, dataUrl) {
+        const mapa = carregarMapaFotosPerfil();
+        const chaves = [];
+        if (typeof usuarioOuId === "object" && usuarioOuId) {
+            if (usuarioOuId.email) chaves.push(`email:${String(usuarioOuId.email).toLowerCase().trim()}`);
+            if (usuarioOuId.id !== undefined && usuarioOuId.id !== null) chaves.push(`id:${usuarioOuId.id}`);
+        } else if (usuarioOuId !== undefined && usuarioOuId !== null) {
+            const str = String(usuarioOuId).trim();
+            if (str.includes("@")) chaves.push(`email:${str.toLowerCase()}`);
+            else chaves.push(`id:${str}`);
+        }
+        chaves.forEach((k) => {
+            if (dataUrl) mapa[k] = dataUrl;
+            else delete mapa[k];
+        });
+        salvarMapaFotosPerfil(mapa);
+    }
 
     function extrairAno(turma) {
         if (!turma) return "6º ano";
@@ -45,7 +123,8 @@ const FractaDB = (() => {
                             tipo_usuario: remoto.tipo_usuario || "aluno",
                             turma: turma,
                             ano_escolar: remoto.ano_escolar || anoEscolar,
-                            avatar: remoto.avatar || "avatar-1",
+                            avatar: remoto.avatar || "silas",
+                            foto_perfil: obterFotoPerfilLocal(remoto) || null,
                             data_cadastro: remoto.data_cadastro || new Date().toISOString(),
                             historico_atividades: Array.isArray(remoto.historico_atividades) ? remoto.historico_atividades : [],
                             progresso: Array.isArray(remoto.progresso) ? remoto.progresso : [false, false, false, false, false],
@@ -295,6 +374,10 @@ const FractaDB = (() => {
             });
         },
 
+        obterFotoPerfil: obterFotoPerfilLocal,
+
+        normalizarAvatarParaVercel,
+
         obterUsuarioLogado() {
             try {
                 const uSession = JSON.parse(localStorage.getItem("usuario"));
@@ -306,6 +389,8 @@ const FractaDB = (() => {
                     u.id === uSession.id
                 );
                 if (encontrado) {
+                    const fotoSalva = obterFotoPerfilLocal(encontrado) || uSession.foto_perfil || null;
+                    if (fotoSalva) encontrado.foto_perfil = fotoSalva;
                     // Mantém sincronizada a turma na sessão
                     if (encontrado.turma && !uSession.turma) {
                         uSession.turma = encontrado.turma;
@@ -313,6 +398,9 @@ const FractaDB = (() => {
                         localStorage.setItem("usuario", JSON.stringify(uSession));
                     }
                     return encontrado;
+                }
+                if (!uSession.foto_perfil) {
+                    uSession.foto_perfil = obterFotoPerfilLocal(uSession) || null;
                 }
                 return uSession;
             } catch {
@@ -339,7 +427,7 @@ const FractaDB = (() => {
                         senha,
                         tipo_usuario: tipo_usuario || "aluno",
                         turma,
-                        avatar: avatar || "avatar-1",
+                        avatar: normalizarAvatarParaVercel(avatar),
                         codigo_acesso
                     })
                 });
@@ -367,7 +455,8 @@ const FractaDB = (() => {
                 tipo_usuario: tipo_usuario || "aluno",
                 turma: turma || null,
                 ano_escolar: turma ? extrairAno(turma) : null,
-                avatar: avatar || "avatar-1",
+                avatar: normalizarAvatarParaVercel(avatar),
+                foto_perfil: null,
                 data_cadastro: new Date().toISOString(),
                 historico_atividades: [],
                 progresso: [false, false, false, false, false]
@@ -414,32 +503,86 @@ const FractaDB = (() => {
             return { sucesso: false, erro: "E-mail ou senha incorretos." };
         },
 
-        atualizarAvatarAluno(id, novoAvatar) {
+        async atualizarAvatarAluno(id, novoAvatar) {
+            const ehFotoPersonalizada = typeof novoAvatar === "string" && novoAvatar.startsWith("data:image/");
+            const removerFoto = novoAvatar === null || novoAvatar === "__remover_foto__";
             const usuarios = this.obterUsuarios();
-            const idx = usuarios.findIndex(u => u.id === Number(id) || String(u.id) === String(id));
-            if (idx !== -1) {
-                usuarios[idx].avatar = novoAvatar;
-                salvarUsuariosLocais(usuarios);
+            let sessaoAtual = null;
+            try {
+                sessaoAtual = JSON.parse(localStorage.getItem("usuario"));
+            } catch {}
 
-                // Atualiza sessão no localStorage
-                try {
-                    const sessao = JSON.parse(localStorage.getItem("usuario")) || {};
-                    if (sessao.id === usuarios[idx].id || sessao.email === usuarios[idx].email) {
-                        sessao.avatar = novoAvatar;
-                        localStorage.setItem("usuario", JSON.stringify(sessao));
-                    }
-                } catch (e) {}
+            const idx = usuarios.findIndex(u =>
+                u.id === Number(id) ||
+                String(u.id) === String(id) ||
+                (sessaoAtual && sessaoAtual.email && u.email && u.email.toLowerCase().trim() === sessaoAtual.email.toLowerCase().trim())
+            );
 
-                // Envia para o backend se disponível
-                fetch(`${API_URL}/usuarios/${usuarios[idx].id}/avatar`, {
-                    method: "PUT",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ avatar: novoAvatar })
-                }).catch(() => {});
+            const alvoIdentidade = idx !== -1 ? usuarios[idx] : (sessaoAtual || { id });
 
-                return usuarios[idx];
+            if (ehFotoPersonalizada) {
+                salvarFotoPerfilLocal(alvoIdentidade, novoAvatar);
+                const avatarVercel = normalizarAvatarParaVercel(alvoIdentidade.avatar);
+                if (idx !== -1) {
+                    usuarios[idx].foto_perfil = novoAvatar;
+                    usuarios[idx].avatar = avatarVercel;
+                    salvarUsuariosLocais(usuarios);
+                }
+                if (sessaoAtual && (sessaoAtual.id === alvoIdentidade.id || (sessaoAtual.email && sessaoAtual.email === alvoIdentidade.email))) {
+                    sessaoAtual.foto_perfil = novoAvatar;
+                    sessaoAtual.avatar = avatarVercel;
+                    localStorage.setItem("usuario", JSON.stringify(sessaoAtual));
+                }
+                return idx !== -1 ? usuarios[idx] : sessaoAtual;
             }
-            return null;
+
+            if (removerFoto) {
+                salvarFotoPerfilLocal(alvoIdentidade, null);
+                if (idx !== -1) {
+                    usuarios[idx].foto_perfil = null;
+                    salvarUsuariosLocais(usuarios);
+                }
+                if (sessaoAtual && (sessaoAtual.id === alvoIdentidade.id || (sessaoAtual.email && sessaoAtual.email === alvoIdentidade.email))) {
+                    delete sessaoAtual.foto_perfil;
+                    localStorage.setItem("usuario", JSON.stringify(sessaoAtual));
+                }
+                return idx !== -1 ? usuarios[idx] : sessaoAtual;
+            }
+
+            // Escolha de personagem oficial do Fracta (compatível com CHECK constraint da Vercel)
+            const avatarVercel = normalizarAvatarParaVercel(novoAvatar);
+            salvarFotoPerfilLocal(alvoIdentidade, null);
+
+            if (idx !== -1) {
+                usuarios[idx].avatar = avatarVercel;
+                usuarios[idx].foto_perfil = null;
+                salvarUsuariosLocais(usuarios);
+            }
+
+            if (sessaoAtual && (sessaoAtual.id === alvoIdentidade.id || (sessaoAtual.email && sessaoAtual.email === alvoIdentidade.email))) {
+                sessaoAtual.avatar = avatarVercel;
+                delete sessaoAtual.foto_perfil;
+                localStorage.setItem("usuario", JSON.stringify(sessaoAtual));
+            }
+
+            const idApi = (idx !== -1 ? usuarios[idx].id : id);
+            if (idApi) {
+                try {
+                    await fetch(`${API_URL}/usuarios/${idApi}/avatar`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ avatar: avatarVercel })
+                    });
+                } catch (e) {
+                    console.warn("Aviso ao sincronizar avatar na Vercel:", e);
+                }
+            }
+
+            return idx !== -1 ? usuarios[idx] : sessaoAtual;
+        },
+
+        async atualizarFotoPerfilAluno(id, dataUrl) {
+            return await this.atualizarAvatarAluno(id, dataUrl || "__remover_foto__");
         },
 
         atualizarTurmaAluno(id, novaTurma) {
@@ -552,7 +695,8 @@ const FractaDB = (() => {
                 s.historico_atividades = aluno.historico_atividades;
                 s.turma = aluno.turma;
                 s.ano_escolar = aluno.ano_escolar;
-                s.avatar = aluno.avatar || s.avatar || "avatar-1";
+                s.avatar = aluno.avatar || s.avatar || "silas";
+                s.foto_perfil = aluno.foto_perfil || s.foto_perfil || obterFotoPerfilLocal(aluno) || null;
                 localStorage.setItem("usuario", JSON.stringify(s));
             } catch (e) {}
 

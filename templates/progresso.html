@@ -207,7 +207,11 @@
         // Header
         var avatarEl = document.getElementById('avatarUsuario');
         var nomeEl   = document.getElementById('nomeUsuarioHeader');
-        if (avatarEl) avatarEl.innerText = meuNome.charAt(0).toUpperCase();
+        if (typeof window.renderizarAvatarUsuario === 'function' && eu) {
+            window.renderizarAvatarUsuario(eu.avatar, meuNome, eu.foto_perfil);
+        } else if (avatarEl) {
+            avatarEl.innerText = meuNome.charAt(0).toUpperCase();
+        }
         if (nomeEl)   nomeEl.innerText   = meuNome;
 
         // ── Ranking ──────────────────────────────────────────────────────────
@@ -255,7 +259,7 @@
                 var ring   = self ? ' ring-2 ring-[#C56E33]' : '';
                 var pts    = u.pts > 0 ? u.pts.toFixed(1) : '\u2014';
                 var star   = self ? ' \u2605' : '';
-                var avImg  = u.avatar ? '<img src="../img/avatares/' + u.avatar + (u.avatar.endsWith('.svg') ? '' : '.svg') + '" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML=\'' + ini + '\'">' : ini;
+                var avImg  = u.foto_perfil ? '<img src="' + u.foto_perfil + '" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML=\'' + ini + '\'">' : ini;
 
                 return '<div class="flex flex-col items-center gap-2 max-w-[30%]">'
                     + '<div class="w-10 h-10 rounded-xl ' + bgAv + ring + ' flex items-center justify-center text-base font-bold ' + txAv + ' overflow-hidden">' + avImg + '</div>'
@@ -278,7 +282,7 @@
                 var avTx  = self ? 'text-white'      : 'text-gray-600 dark:text-slate-300';
                 var voce  = self ? '<span class="text-[10px] text-[#C56E33] font-medium bg-[#C56E33]/10 px-2 py-0.5 rounded-full hidden sm:inline-block">Voc\u00ea</span>' : '';
                 var ini   = u.nome ? u.nome.charAt(0).toUpperCase() : '?';
-                var avImg = u.avatar ? '<img src="../img/avatares/' + u.avatar + (u.avatar.endsWith('.svg') ? '' : '.svg') + '" class="w-full h-full object-cover rounded-lg" onerror="this.outerHTML=\'' + ini + '\'">' : ini;
+                var avImg = u.foto_perfil ? '<img src="' + u.foto_perfil + '" class="w-full h-full object-cover rounded-lg" onerror="this.outerHTML=\'' + ini + '\'">' : ini;
 
                 return '<div class="flex items-center gap-2 sm:gap-4 rounded-xl px-2 sm:px-4 py-3 ' + bg + '">'
                     + '<span class="text-sm font-extrabold ' + rc + ' w-4 text-center">' + pos + '</span>'
@@ -515,10 +519,12 @@
                     ? registroPontuacao.media
                     : (aluno.media_geral !== undefined ? aluno.media_geral : aluno.pontuacao);
                 var mediaApi = Number(valorApi);
+                var fotoAluno = (local && local.foto_perfil) || aluno.foto_perfil || (window.FractaDB && window.FractaDB.obterFotoPerfil ? window.FractaDB.obterFotoPerfil(aluno) : null);
                 return {
                     nome:   primeiroNome(aluno.nome),
                     pts:    Number.isFinite(mediaApi) ? mediaApi : mediaDasNotas(hist),
-                    avatar: aluno.avatar || (local && local.avatar) || 'avatar-1',
+                    avatar: aluno.avatar || (local && local.avatar) || 'silas',
+                    foto_perfil: fotoAluno || null,
                     isSelf: ehMesmoUsuario(aluno)
                 };
             });

@@ -932,6 +932,10 @@
 
                     const inicial = (aluno.nome || "A").charAt(0).toUpperCase();
                     const ano = aluno.ano_escolar || FractaDB.extrairAno(aluno.turma);
+                    const fotoAluno = aluno.foto_perfil || (FractaDB.obterFotoPerfil ? FractaDB.obterFotoPerfil(aluno) : null);
+                    const conteudoAvatar = fotoAluno
+                        ? `<img src="${fotoAluno}" alt="${aluno.nome}" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML='${inicial}'">`
+                        : inicial;
 
                     // Badge da nota
                     const notaNum = parseFloat(dadosIndiv.mediaGeral);
@@ -945,8 +949,8 @@
                     tr.innerHTML = `
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-xl bg-[#C56E33]/15 text-[#C56E33] flex items-center justify-center font-bold text-sm flex-shrink-0">
-                                    ${inicial}
+                                <div class="w-9 h-9 rounded-xl bg-[#C56E33]/15 text-[#C56E33] flex items-center justify-center font-bold text-sm flex-shrink-0 overflow-hidden">
+                                    ${conteudoAvatar}
                                 </div>
                                 <div>
                                     <span class="font-bold text-gray-900 dark:text-white block text-sm">${aluno.nome}</span>
@@ -1072,7 +1076,16 @@
                 const email = document.querySelector("#modalAlunoEmail");
                 const anoBadge = document.querySelector("#modalAlunoAnoBadge");
 
-                if (avatar) avatar.textContent = (dados.nome || "A").charAt(0).toUpperCase();
+                if (avatar) {
+                    const inicialModal = (dados.nome || "A").charAt(0).toUpperCase();
+                    const fotoModal = FractaDB.obterFotoPerfil ? FractaDB.obterFotoPerfil(dados) : null;
+                    avatar.classList.add("overflow-hidden");
+                    if (fotoModal) {
+                        avatar.innerHTML = `<img src="${fotoModal}" alt="${dados.nome}" class="w-full h-full object-cover rounded-2xl" onerror="this.outerHTML='${inicialModal}'">`;
+                    } else {
+                        avatar.textContent = inicialModal;
+                    }
+                }
                 if (nome) nome.textContent = dados.nome;
                 if (email) email.textContent = dados.email || "Sem e-mail informado";
                 if (anoBadge) anoBadge.textContent = dados.anoEscolar;

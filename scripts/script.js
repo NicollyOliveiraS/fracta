@@ -29,26 +29,53 @@ function aplicarTema() {
 }
 aplicarTema();
 
-// Função global para renderizar o avatar do aluno em todas as ocorrências na página
-window.renderizarAvatarUsuario = function(avatarId, nomeUsuario) {
-    const estaEmTemplates = window.location.pathname.includes("/templates/");
-    const basePath = estaEmTemplates ? "../" : "";
-    let idAvatar = avatarId || "avatar-1";
-    if (typeof idAvatar === "string" && idAvatar.endsWith(".svg")) {
-        idAvatar = idAvatar.replace(/\.svg$/i, "");
+window.resolverSrcAvatar = function(avatarOuFoto, fotoPerfilOpcional) {
+    let candidato = fotoPerfilOpcional;
+    if (!candidato && avatarOuFoto && typeof avatarOuFoto === "object") {
+        candidato = avatarOuFoto.foto_perfil || (typeof avatarOuFoto.avatar === "string" && avatarOuFoto.avatar.startsWith("data:image/") ? avatarOuFoto.avatar : null);
+    } else if (!candidato && typeof avatarOuFoto === "string") {
+        const limpoArg = avatarOuFoto.trim();
+        if (limpoArg.startsWith("data:image/") || limpoArg.startsWith("http://") || limpoArg.startsWith("https://") || limpoArg.startsWith("blob:")) {
+            candidato = limpoArg;
+        }
     }
-    const caminho = `${basePath}img/avatares/${idAvatar}.svg`;
-    const letraInicial = (nomeUsuario || "U").charAt(0).toUpperCase();
+
+    if (typeof candidato === "string") {
+        const limpo = candidato.trim();
+        if (limpo.startsWith("data:image/") || limpo.startsWith("http://") || limpo.startsWith("https://") || limpo.startsWith("blob:")) {
+            return limpo;
+        }
+    }
+
+    return null;
+};
+
+// Função global para renderizar a foto de perfil (ou inicial do nome) em todas as ocorrências na página
+window.renderizarAvatarUsuario = function(avatarId, nomeUsuario, fotoPerfil) {
+    const fotoLocal = fotoPerfil || (window.FractaDB && window.FractaDB.obterFotoPerfil ? window.FractaDB.obterFotoPerfil(avatarId) : null);
+    const caminho = window.resolverSrcAvatar(avatarId, fotoLocal);
+    const letraInicial = (nomeUsuario || "U").trim().charAt(0).toUpperCase();
 
     document.querySelectorAll("#avatarUsuario, .avatarUsuario").forEach((avatarEl) => {
         avatarEl.classList.add("overflow-hidden");
-        avatarEl.innerHTML = `<img src="${caminho}" alt="Avatar" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML='<span class=\\'font-bold text-white\\'>${letraInicial}</span>';">`;
+        if (caminho) {
+            avatarEl.innerHTML = `<img src="${caminho}" alt="Foto de perfil" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML='<span class=\\'font-bold text-white\\'>${letraInicial}</span>';">`;
+        } else {
+            avatarEl.innerHTML = `<span class="font-bold text-white">${letraInicial}</span>`;
+        }
     });
 };
 
 document.addEventListener("DOMContentLoaded", () => {
     if (window.FractaDB) {
-        window.FractaDB.init().catch(console.error);
+        window.FractaDB.init().then(() => {
+            try {
+                const uAtual = window.FractaDB.obterUsuarioLogado();
+                if (uAtual) {
+                    window.renderizarAvatarUsuario(uAtual.avatar, uAtual.nome, uAtual.foto_perfil);
+                }
+            } catch {}
+        }).catch(console.error);
     }
     aplicarTema();
 
@@ -141,7 +168,13 @@ document.addEventListener("DOMContentLoaded", () => {
             ? usuario.nome.trim()
             : "Usuário";
 
-        window.renderizarAvatarUsuario(usuario.avatar, nomeUsuario);
+        const fotoSalva = usuario.foto_perfil || (window.FractaDB && window.FractaDB.obterFotoPerfil ? window.FractaDB.obterFotoPerfil(usuario) : null);
+        if (fotoSalva && !usuario.foto_perfil) {
+            usuario.foto_perfil = fotoSalva;
+            try { localStorage.setItem("usuario", JSON.stringify(usuario)); } catch {}
+        }
+
+        window.renderizarAvatarUsuario(usuario.avatar, nomeUsuario, fotoSalva);
 
         const nomeDisplay = document.querySelector("#nomeUsuario");
         if (nomeDisplay) {
@@ -273,7 +306,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 if (!usuarioFinal.avatar) {
-                    usuarioFinal.avatar = "avatar-1";
+                    usuarioFinal.avatar = "silas";
+                }
+
+                if (window.FractaDB && window.FractaDB.obterFotoPerfil) {
+                    const fotoCustom = window.FractaDB.obterFotoPerfil(usuarioFinal);
+                    if (fotoCustom) {
+                        usuarioFinal.foto_perfil = fotoCustom;
+                    }
                 }
 
                 localStorage.setItem("token", tokenFinal || `token-fracta-${usuarioFinal.id}`);
@@ -385,7 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             senha,
                             tipo_usuario: tipoUsuario,
                             turma: turma,
-                            avatar: "avatar-1",
+                            avatar: "silas",
                             codigo_acesso: tipoUsuario === "professor" ? (inputCodigo ? inputCodigo.value : "") : undefined
                         })
                     });
@@ -412,7 +452,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             senha,
                             tipo_usuario: tipoUsuario,
                             turma,
-                            avatar: "avatar-1"
+                            avatar: "silas"
                         });
                     } catch(errDb) {
                         if (errDb.message && errDb.message.toLowerCase().includes("já cadastrado")) {

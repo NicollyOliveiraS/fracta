@@ -345,7 +345,7 @@ def login():
         }
     }), 200
 
-AVATARES_VALIDOS = [f"avatar-{i}" for i in range(1, 6)]
+AVATARES_VALIDOS = [f"avatar-{i}" for i in range(1, 6)] + ["silas", "martim", "bento", "clarice", "tadeu"]
 
 def verificar_e_conceder_conquistas(cursor, id_aluno):
     conquistas_ganhas = []

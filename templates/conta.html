@@ -132,12 +132,12 @@
                 <div id="previewAvatarGrande" class="w-28 h-28 rounded-2xl bg-gradient-to-br from-[#2C1A11] to-[#45291B] text-white flex items-center justify-center text-4xl font-bold shadow-xl border-4 border-white dark:border-darkborder overflow-hidden ring-4 ring-[#C56E33]/20">
                     U
                 </div>
-                <a href="#galeriaAvatares" class="absolute -bottom-2 -right-2 bg-[#C56E33] hover:bg-[#a95a26] text-white p-2 rounded-xl shadow-md transition transform hover:scale-110" title="Escolher avatar da galeria">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <button type="button" onclick="abrirSeletorFotoPerfil()" class="absolute -bottom-2 -right-2 bg-[#C56E33] hover:bg-[#a95a26] text-white p-2 rounded-xl shadow-md transition transform hover:scale-110 cursor-pointer" title="Enviar sua própria foto de perfil">
+                    <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z"/>
                     </svg>
-                </a>
+                </button>
             </div>
 
             <h2 class="text-2xl font-bold text-gray-900 dark:text-white z-10" id="nomeUsuario">Nome do Usuário</h2>
@@ -164,31 +164,58 @@
             </div>
         </div>
 
-        <!-- Seção: Galeria de Fotos de Perfil (Avatares da Plataforma) -->
+        <!-- Seção: Foto de Perfil Própria -->
         <div id="galeriaAvatares" class="bg-white dark:bg-darkcard border border-gray-200 dark:border-darkborder rounded-2xl p-6 sm:p-8 shadow-sm mb-8 animate-fade-in-up">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-100 dark:border-darkborder">
                 <div>
                     <h3 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                        <svg class="w-5 h-5 text-[#C56E33]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"/></svg>
-                        Galeria de Avatares da Plataforma
+                        <svg class="w-5 h-5 text-[#C56E33]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z"/>
+                        </svg>
+                        Foto de Perfil
                     </h3>
                     <p class="text-xs text-gray-500 dark:text-slate-400 mt-1">
-                        Escolha uma foto oficial para o seu perfil. Não é necessário enviar nenhum arquivo do seu dispositivo.
+                        Escolha uma imagem do seu dispositivo para personalizar o seu perfil.
                     </p>
                 </div>
-                <button id="btnSalvarAvatar" onclick="salvarFotoPerfil()" class="px-5 py-2.5 bg-[#C56E33] hover:bg-[#a95a26] text-white text-xs font-bold rounded-xl shadow-md transition flex items-center gap-2 shrink-0">
+                <button id="btnSalvarAvatar" onclick="salvarFotoPerfil()" class="px-5 py-2.5 bg-[#C56E33] hover:bg-[#a95a26] text-white text-xs font-bold rounded-xl shadow-md transition flex items-center gap-2 shrink-0 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
                     <span>Salvar Foto de Perfil</span>
                 </button>
             </div>
 
-            <!-- Grid de Personagens da Plataforma (1 por personagem) -->
-            <div id="gridAvatares" class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-                <!-- Preenchido via JavaScript -->
+            <!-- Upload da Própria Foto de Perfil -->
+            <input type="file" id="inputFotoPerfil" accept="image/png, image/jpeg, image/jpg, image/webp, image/gif" class="hidden">
+            <div id="cardFotoPersonalizada" class="p-4 sm:p-5 rounded-2xl border-2 border-dashed border-gray-300 dark:border-darkborder bg-gray-50/80 dark:bg-slate-800/40 flex flex-col sm:flex-row items-center justify-between gap-4 transition-all">
+                <div class="flex items-center gap-4 w-full sm:w-auto">
+                    <div id="thumbFotoPersonalizada" class="w-16 h-16 rounded-2xl bg-white dark:bg-darkcard border border-gray-200 dark:border-darkborder flex items-center justify-center text-gray-400 dark:text-slate-500 overflow-hidden shrink-0 shadow-inner">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h4 class="text-sm font-bold text-gray-900 dark:text-white">Sua própria foto de perfil</h4>
+                            <span id="badgeFotoAtiva" class="hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C56E33]/15 text-[#C56E33] border border-[#C56E33]/30">Ativa</span>
+                        </div>
+                        <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+                            Selecione uma imagem (JPG, PNG ou WebP) da galeria ou câmera do seu aparelho.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0">
+                    <button type="button" onclick="abrirSeletorFotoPerfil()" class="flex-1 sm:flex-initial px-4 py-2.5 bg-white dark:bg-darkcard hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-800 dark:text-white border border-gray-300 dark:border-darkborder text-xs font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4 text-[#C56E33]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                        </svg>
+                        <span id="textoBotaoUploadFoto">Enviar foto</span>
+                    </button>
+                    <button type="button" id="btnRemoverFoto" onclick="removerFotoPersonalizada()" class="hidden px-3.5 py-2.5 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/40 text-xs font-bold rounded-xl transition cursor-pointer" title="Remover foto de perfil">
+                        Remover
+                    </button>
+                </div>
             </div>
-            <p class="text-[11px] text-gray-400 dark:text-slate-500 mt-4 text-center">
-                Clique em um dos personagens para selecionar e clique em <strong>Salvar Foto de Perfil</strong> para persistir a alteração.
-            </p>
         </div>
 
         <!-- Galeria de troféus adquiridos -->
@@ -247,20 +274,14 @@
     <script src="../scripts/fracta-db.js"></script>
     <script src="../scripts/script.js"></script>
     <script>
-                // 1 imagem de cada personagem oficial do Fracta
-        const PERSONAGENS_FRACTA = [
-            { id: 'avatar-1.svg', nome: 'Silas', subtitulo: 'A Toupeira', papel: 'Explorador dos Túneis' },
-            { id: 'avatar-2.svg', nome: 'Bento', subtitulo: 'O Castor', papel: 'Construtor de Barragens' },
-            { id: 'avatar-3.svg', nome: 'Clarice', subtitulo: 'A Doninha', papel: 'Sábia do Egito' },
-            { id: 'avatar-4.svg', nome: 'Martim', subtitulo: 'O Texugo', papel: 'Organizador de Provisões' },
-            { id: 'avatar-5.svg', nome: 'Tadeu', subtitulo: 'O Tatu', papel: 'Mestre da Reta Numérica' }
-        ];
-        let avatarSelecionadoAtual = 'avatar-1.svg';
+        let fotoPersonalizadaAtual = null;
         let usuarioAtivo = null;
 
-        function mostrarToast(mensagem) {
+        function mostrarToast(mensagem, tipo = 'sucesso') {
             const toast = document.getElementById('toastMensagem');
             const texto = document.getElementById('toastTexto');
+            toast.classList.remove('bg-emerald-600', 'bg-red-600');
+            toast.classList.add(tipo === 'erro' ? 'bg-red-600' : 'bg-emerald-600');
             texto.textContent = mensagem;
             toast.classList.remove('hidden');
             setTimeout(() => {
@@ -268,76 +289,141 @@
             }, 3500);
         }
 
-        function normalizarNomeAvatar(av) {
-            if (!av) return 'avatar-1.svg';
-            if (av.endsWith('.svg')) return av;
-            return av + '.svg';
+        function atualizarUIFotoPersonalizada() {
+            const card = document.getElementById('cardFotoPersonalizada');
+            const thumb = document.getElementById('thumbFotoPersonalizada');
+            const badge = document.getElementById('badgeFotoAtiva');
+            const btnRemover = document.getElementById('btnRemoverFoto');
+            const txtUpload = document.getElementById('textoBotaoUploadFoto');
+            const preview = document.getElementById('previewAvatarGrande');
+            const letraInicial = (usuarioAtivo && usuarioAtivo.nome ? usuarioAtivo.nome : 'U').trim().charAt(0).toUpperCase();
+
+            if (fotoPersonalizadaAtual) {
+                if (card) {
+                    card.classList.remove('border-gray-300', 'dark:border-darkborder');
+                    card.classList.add('border-[#C56E33]', 'bg-[#C56E33]/5');
+                }
+                if (thumb) {
+                    thumb.innerHTML = `<img src="${fotoPersonalizadaAtual}" alt="Sua foto" class="w-full h-full object-cover">`;
+                }
+                if (badge) badge.classList.remove('hidden');
+                if (btnRemover) btnRemover.classList.remove('hidden');
+                if (txtUpload) txtUpload.textContent = 'Trocar foto';
+                if (preview) {
+                    preview.innerHTML = `<img src="${fotoPersonalizadaAtual}" alt="Foto de Perfil" class="w-full h-full object-cover">`;
+                }
+            } else {
+                if (card) {
+                    card.classList.add('border-gray-300', 'dark:border-darkborder');
+                    card.classList.remove('border-[#C56E33]', 'bg-[#C56E33]/5');
+                }
+                if (thumb) {
+                    thumb.innerHTML = `
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                    `;
+                }
+                if (badge) badge.classList.add('hidden');
+                if (btnRemover) btnRemover.classList.add('hidden');
+                if (txtUpload) txtUpload.textContent = 'Enviar foto';
+                if (preview) {
+                    preview.textContent = letraInicial;
+                }
+            }
         }
 
-        function renderizarGaleria(avatarAtual) {
-            const grid = document.getElementById('gridAvatares');
-            if (!grid) return;
-            grid.innerHTML = '';
+        function abrirSeletorFotoPerfil() {
+            const input = document.getElementById('inputFotoPerfil');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
 
-            const atualNormalizado = normalizarNomeAvatar(avatarAtual);
+        function processarImagemPerfil(arquivo) {
+            return new Promise((resolve, reject) => {
+                if (!arquivo || !arquivo.type || !arquivo.type.startsWith('image/')) {
+                    reject(new Error('Selecione um arquivo de imagem válido (JPG, PNG ou WebP).'));
+                    return;
+                }
+                if (arquivo.size > 10 * 1024 * 1024) {
+                    reject(new Error('A imagem é muito grande. Escolha uma foto de até 10 MB.'));
+                    return;
+                }
 
-            PERSONAGENS_FRACTA.forEach((p) => {
-                const isSelected = (p.id === atualNormalizado);
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Não foi possível ler a imagem selecionada.'));
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Formato de imagem não suportado pelo navegador.'));
+                    img.onload = () => {
+                        const tamanho = 256;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = tamanho;
+                        canvas.height = tamanho;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) {
+                            reject(new Error('Erro ao processar a imagem.'));
+                            return;
+                        }
 
-                const card = document.createElement('div');
-                card.className = `avatar-card relative p-4 bg-gray-50 dark:bg-slate-800/60 rounded-2xl border-2 transition-all cursor-pointer flex flex-col items-center justify-center text-center hover:border-[#C56E33] hover:-translate-y-1 ${isSelected ? 'selected border-[#C56E33] shadow-md bg-[#C56E33]/5' : 'border-gray-200 dark:border-darkborder'}`;
-                card.onclick = () => selecionarAvatar(p.id);
+                        // Recorte centralizado quadrado para manter proporção do avatar
+                        const lado = Math.min(img.width, img.height);
+                        const sx = (img.width - lado) / 2;
+                        const sy = (img.height - lado) / 2;
+                        ctx.imageSmoothingEnabled = true;
+                        ctx.imageSmoothingQuality = 'high';
+                        ctx.drawImage(img, sx, sy, lado, lado, 0, 0, tamanho, tamanho);
 
-                card.innerHTML = `
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden flex items-center justify-center mb-2.5 p-1 bg-white dark:bg-darkcard border border-gray-200 dark:border-darkborder shadow-inner">
-                        <img src="../img/avatares/${p.id}" alt="${p.nome}" class="w-full h-full object-contain">
-                    </div>
-                    <span class="text-sm font-bold text-gray-900 dark:text-white">${p.nome}</span>
-                    <span class="text-[11px] font-semibold text-[#C56E33] mt-0.5">${p.subtitulo}</span>
-                    <span class="text-[10px] text-gray-400 dark:text-slate-400 mt-1 leading-tight">${p.papel}</span>
-                    ${isSelected ? `
-                        <span class="badge-check absolute -top-2 -right-2 bg-[#C56E33] text-white rounded-full p-1 shadow-md">
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-                        </span>
-                    ` : ''}
-                `;
-                grid.appendChild(card);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                        resolve(dataUrl);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(arquivo);
             });
         }
 
-        function selecionarAvatar(nomeArquivo) {
-            avatarSelecionadoAtual = nomeArquivo;
-            renderizarGaleria(nomeArquivo);
-
-            // Atualiza preview grande
-            const preview = document.getElementById('previewAvatarGrande');
-            preview.innerHTML = `<img src="../img/avatares/${nomeArquivo}" alt="Avatar Selecionado" class="w-full h-full object-cover">`;
+        async function removerFotoPersonalizada() {
+            fotoPersonalizadaAtual = null;
+            atualizarUIFotoPersonalizada();
+            await salvarFotoPerfil('Foto de perfil removida.');
         }
 
-        async function salvarFotoPerfil() {
+        async function salvarFotoPerfil(mensagemCustom) {
             if (!usuarioAtivo || !usuarioAtivo.id) {
-                mostrarToast("Faça login para salvar a foto de perfil.");
+                mostrarToast("Faça login para salvar a foto de perfil.", "erro");
                 return;
             }
 
+            const valorParaSalvar = fotoPersonalizadaAtual || '__remover_foto__';
+
             try {
                 if (window.FractaDB) {
-                    await window.FractaDB.atualizarAvatarAluno(usuarioAtivo.id, avatarSelecionadoAtual);
+                    await window.FractaDB.atualizarAvatarAluno(usuarioAtivo.id, valorParaSalvar);
                 }
 
-                // Atualiza sessão no localStorage
-                usuarioAtivo.avatar = avatarSelecionadoAtual;
+                // Atualiza sessão no localStorage mantendo o identificador da Vercel válido
+                if (fotoPersonalizadaAtual) {
+                    usuarioAtivo.foto_perfil = fotoPersonalizadaAtual;
+                    if (!usuarioAtivo.avatar || usuarioAtivo.avatar.startsWith('data:image/')) {
+                        usuarioAtivo.avatar = 'silas';
+                    }
+                } else {
+                    delete usuarioAtivo.foto_perfil;
+                }
                 localStorage.setItem('usuario', JSON.stringify(usuarioAtivo));
 
                 // Atualiza cabeçalho imediatamente
                 if (typeof window.renderizarAvatarUsuario === 'function') {
-                    window.renderizarAvatarUsuario(avatarSelecionadoAtual, usuarioAtivo.nome);
+                    window.renderizarAvatarUsuario(usuarioAtivo.avatar, usuarioAtivo.nome, usuarioAtivo.foto_perfil || null);
                 }
 
-                mostrarToast("Foto de perfil atualizada e persistida com sucesso!");
+                mostrarToast(typeof mensagemCustom === 'string' ? mensagemCustom : (fotoPersonalizadaAtual ? "Foto de perfil salva com sucesso!" : "Selecione uma foto para enviar."));
             } catch (err) {
                 console.error("Erro ao salvar foto de perfil:", err);
-                mostrarToast("Erro ao sincronizar avatar com o servidor.");
+                mostrarToast(err.message || "Erro ao salvar foto de perfil.", "erro");
             }
         }
 
@@ -362,11 +448,11 @@
                     email: "aluno@fracta.com",
                     turma: "6º A",
                     ano_escolar: "6º Ano",
-                    avatar: "avatar-1.svg"
+                    avatar: "silas"
                 };
             }
 
-            avatarSelecionadoAtual = usuarioAtivo.avatar || 'avatar-1.svg';
+            fotoPersonalizadaAtual = usuarioAtivo.foto_perfil || (window.FractaDB && window.FractaDB.obterFotoPerfil ? window.FractaDB.obterFotoPerfil(usuarioAtivo) : null);
 
             // Preenche dados visuais
             document.getElementById('nomeUsuario').textContent = usuarioAtivo.nome || 'Aluno';
@@ -374,15 +460,28 @@
             document.getElementById('badgeTurmaPerfil').textContent = `Turma: ${usuarioAtivo.turma || '6º A'}`;
             document.getElementById('badgeAnoPerfil').textContent = `${usuarioAtivo.ano_escolar || '6º Ano'}`;
 
-            // Atualiza preview do avatar
-            const preview = document.getElementById('previewAvatarGrande');
-            if (usuarioAtivo.avatar && usuarioAtivo.avatar.startsWith('avatar-')) {
-                preview.innerHTML = `<img src="../img/avatares/${usuarioAtivo.avatar}" alt="Avatar" class="w-full h-full object-cover">`;
-            } else {
-                preview.textContent = (usuarioAtivo.nome || 'U').charAt(0).toUpperCase();
+            atualizarUIFotoPersonalizada();
+
+            if (typeof window.renderizarAvatarUsuario === 'function') {
+                window.renderizarAvatarUsuario(usuarioAtivo.avatar, usuarioAtivo.nome, fotoPersonalizadaAtual);
             }
 
-            renderizarGaleria(avatarSelecionadoAtual);
+            const inputFoto = document.getElementById('inputFotoPerfil');
+            if (inputFoto && !inputFoto.dataset.bound) {
+                inputFoto.dataset.bound = '1';
+                inputFoto.addEventListener('change', async (e) => {
+                    const arquivo = e.target.files && e.target.files[0];
+                    if (!arquivo) return;
+                    try {
+                        const dataUrl = await processarImagemPerfil(arquivo);
+                        fotoPersonalizadaAtual = dataUrl;
+                        atualizarUIFotoPersonalizada();
+                        await salvarFotoPerfil('Sua foto de perfil foi salva com sucesso!');
+                    } catch (err) {
+                        mostrarToast(err.message || 'Não foi possível carregar a foto.', 'erro');
+                    }
+                });
+            }
 
             // Carrega métricas reais (GPA da melhor tentativa por capítulo)
             let dadosCompletos = null;
@@ -390,7 +489,7 @@
                 dadosCompletos = window.FractaDB.obterDadosIndividuaisAluno(usuarioAtivo.id);
             }
 
-            const mediaGeral = dadosCompletos ? dadosCompletos.media_geral : '0.0';
+            const mediaGeral = dadosCompletos ? (dadosCompletos.mediaGeral || dadosCompletos.media_geral || '0.0') : '0.0';
             const conquistas = dadosCompletos ? dadosCompletos.conquistas : [];
             const conquistasDesbloqueadas = conquistas.filter(c => c.desbloqueada);
 
@@ -423,7 +522,7 @@
                     return `
                         <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex flex-col items-center text-center animate-fade-in-scale">
                             <span class="text-3xl mb-1">${c.icone || '<svg class="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.504-1.125-1.125-1.125h-6.75A1.125 1.125 0 017.5 15.375V18.75m9 0h-9M3.75 6h16.5M3.75 6a2.25 2.25 0 00-2.25 2.25v2.25a3.75 3.75 0 003.75 3.75h.75m11.25-8.25a2.25 2.25 0 012.25 2.25v2.25a3.75 3.75 0 01-3.75 3.75h-.75m-9-6h10.5v4.5a5.25 5.25 0 01-10.5 0V6z"/></svg>'}</span>
-                            <span class="text-xs font-bold text-gray-900 dark:text-white mt-1">${c.titulo}</span>
+                            <span class="text-xs font-bold text-gray-900 dark:text-white mt-1">${c.titulo || c.nome || 'Conquista'}</span>
                             <span class="text-[10px] text-amber-700 dark:text-amber-300 font-medium">${c.data_desbloqueio ? new Date(c.data_desbloqueio).toLocaleDateString('pt-BR') : 'Desbloqueado'}</span>
                         </div>
                     `;
@@ -431,7 +530,7 @@
                     return `
                         <div class="bg-gray-50 dark:bg-slate-800/40 border border-gray-200 dark:border-darkborder rounded-xl p-4 flex flex-col items-center text-center opacity-60">
                             <span class="text-2xl mb-1 text-gray-400 dark:text-slate-500"><svg class="w-5 h-5 text-gray-400 dark:text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg></span>
-                            <span class="text-xs font-semibold text-gray-500 dark:text-slate-400 mt-1">${c.titulo}</span>
+                            <span class="text-xs font-semibold text-gray-500 dark:text-slate-400 mt-1">${c.titulo || c.nome || 'Conquista'}</span>
                             <span class="text-[10px] text-gray-400 dark:text-slate-500">Bloqueado</span>
                         </div>
                     `;
