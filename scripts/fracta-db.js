@@ -10,11 +10,11 @@ const FractaDB = (() => {
     const STORAGE_KEY_USUARIOS = "fracta_db_usuarios_v2";
     const STORAGE_KEY_ATIVIDADES = "fracta_db_atividades_v2";
 
-    const TURMAS_DISPONIVEIS = ["6º A", "6º B", "7º A", "7º B"];
+    const TURMAS_DISPONIVEIS = ["6º A", "6º B"];
 
     function extrairAno(turma) {
         if (!turma) return "6º ano";
-        return turma.includes("7") ? "7º ano" : "6º ano";
+        return "6º ano";
     }
 
     // Inicializa e sincroniza diretamente com o banco de dados da Vercel
@@ -32,7 +32,7 @@ const FractaDB = (() => {
                         let turma = remoto.turma || null;
 
                         if (ehAluno && !turma) {
-                            const turmasPadrao = ["6º A", "6º B", "7º A", "7º B"];
+                            const turmasPadrao = ["6º A", "6º B"];
                             turma = turmasPadrao[(remoto.id || i) % turmasPadrao.length];
                         }
 
@@ -47,8 +47,12 @@ const FractaDB = (() => {
                             ano_escolar: remoto.ano_escolar || anoEscolar,
                             avatar: remoto.avatar || "avatar-1",
                             data_cadastro: remoto.data_cadastro || new Date().toISOString(),
-                            historico_atividades: remoto.historico_atividades || gerarHistoricoInicial(remoto.id, turma),
-                            progresso: remoto.progresso || [false, false, false, false, false]
+                            historico_atividades: Array.isArray(remoto.historico_atividades) ? remoto.historico_atividades : [],
+                            progresso: Array.isArray(remoto.progresso) ? remoto.progresso : [false, false, false, false, false],
+                            media_geral: Number.isFinite(Number(remoto.media_geral)) ? Number(remoto.media_geral) : null,
+                            pontuacao: Number.isFinite(Number(remoto.pontuacao)) ? Number(remoto.pontuacao) : null,
+                            total_atividades: Number(remoto.total_atividades) || 0,
+                            capitulos_concluidos: Number(remoto.capitulos_concluidos) || 0
                         };
                     });
 
@@ -64,6 +68,46 @@ const FractaDB = (() => {
     }
 
     let _memoryStorage = {};
+
+    function chaveDataLocal(data = new Date()) {
+        const ano = data.getFullYear();
+        const mes = String(data.getMonth() + 1).padStart(2, "0");
+        const dia = String(data.getDate()).padStart(2, "0");
+        return `${ano}-${mes}-${dia}`;
+    }
+
+    function calcularSequenciaAtiva(datas) {
+        const dias = new Set(datas || []);
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+        let cursor = new Date(hoje);
+        let chaveHoje = chaveDataLocal(cursor);
+        if (!dias.has(chaveHoje)) {
+            cursor.setDate(cursor.getDate() - 1);
+            chaveHoje = chaveDataLocal(cursor);
+        }
+        if (!dias.has(chaveHoje)) return 0;
+
+        let total = 0;
+        while (dias.has(chaveDataLocal(cursor))) {
+            total++;
+            cursor.setDate(cursor.getDate() - 1);
+        }
+        return total;
+    }
+
+    function salvarDiaAtivoLocal(idUsuario) {
+        if (!idUsuario) return 0;
+        const chave = `fracta_dias_ativos_${idUsuario}`;
+        let dias = [];
+        try {
+            const salvo = JSON.parse(localStorage.getItem(chave) || "[]");
+            if (Array.isArray(salvo)) dias = salvo;
+        } catch (e) {}
+        dias = [...new Set([...dias, chaveDataLocal()])].sort();
+        localStorage.setItem(chave, JSON.stringify(dias));
+        return calcularSequenciaAtiva(dias);
+    }
 
     function obterUsuariosIniciaisPadrao() {
         return [
@@ -103,30 +147,6 @@ const FractaDB = (() => {
                 historico_atividades: gerarHistoricoInicial(3, "6º B"),
                 progresso: [true, true, true, false, false]
             },
-            {
-                id: 4,
-                nome: "Nicolly Oliveira",
-                email: "nicolly.oliveira.senai1@gmail.com",
-                tipo_usuario: "aluno",
-                turma: "7º A",
-                ano_escolar: "7º ano",
-                avatar: "avatar-4",
-                data_cadastro: "2026-09-18T16:43:31Z",
-                historico_atividades: gerarHistoricoInicial(4, "7º A"),
-                progresso: [true, true, true, true, false]
-            },
-            {
-                id: 5,
-                nome: "Nicolly Oliveira Santos",
-                email: "nicolly.santos8@portalsesisp.org",
-                tipo_usuario: "aluno",
-                turma: "7º B",
-                ano_escolar: "7º ano",
-                avatar: "avatar-5",
-                data_cadastro: "2026-09-18T18:04:43Z",
-                historico_atividades: gerarHistoricoInicial(5, "7º B"),
-                progresso: [true, true, true, true, true]
-            }
         ];
     }
 
@@ -218,6 +238,31 @@ const FractaDB = (() => {
 
         async init() {
             return await sincronizarComAPI();
+        },
+
+        async obterDiasAtivos(idUsuario) {
+            const usuario = idUsuario ? this.obterAlunoPorId(idUsuario) : this.obterUsuarioLogado();
+            const id = idUsuario || (usuario && usuario.id);
+            if (!id) return 0;
+
+            try {
+                const resp = await fetch(`${API_URL}/usuarios/${encodeURIComponent(id)}`);
+                if (resp.ok) {
+                    const dados = await resp.json();
+                    if (Number.isFinite(Number(dados.dias_ativos))) {
+                        return Number(dados.dias_ativos);
+                    }
+                }
+            } catch (e) {
+                console.warn("FractaDB: Não foi possível atualizar a sequência ativa:", e);
+            }
+
+            const chave = `fracta_dias_ativos_${id}`;
+            try {
+                return calcularSequenciaAtiva(JSON.parse(localStorage.getItem(chave) || "[]"));
+            } catch (e) {
+                return 0;
+            }
         },
 
         obterUsuarios() {
@@ -488,6 +533,10 @@ const FractaDB = (() => {
             };
 
             aluno.historico_atividades.push(registro);
+            const diasAtivosLocais = salvarDiaAtivoLocal(aluno.id);
+            if (typeof window !== "undefined" && window.atualizarBadgeDiasAtivos) {
+                window.atualizarBadgeDiasAtivos(diasAtivosLocais);
+            }
 
             // Se aprovado nesta tentativa ou já aprovado antes, mantém desbloqueado
             if ((concluida || aluno.progresso[capIdx]) && capIdx >= 0 && capIdx < 5) {
@@ -519,6 +568,12 @@ const FractaDB = (() => {
                         acertos: acertos,
                         total_questoes: totalQuestoes
                     })
+                }).then(async resp => {
+                    if (!resp.ok) return;
+                    const dados = await resp.json().catch(() => ({}));
+                    if (Number.isFinite(Number(dados.dias_ativos)) && window.atualizarBadgeDiasAtivos) {
+                        window.atualizarBadgeDiasAtivos(Number(dados.dias_ativos));
+                    }
                 }).catch(errApi => console.warn("FractaDB: Notificação ao backend pendente:", errApi));
             }
 
@@ -536,23 +591,17 @@ const FractaDB = (() => {
 
             const contagemPorTurma = {
                 "6º A": 0,
-                "6º B": 0,
-                "7º A": 0,
-                "7º B": 0
+                "6º B": 0
             };
 
             const somaNotasPorTurma = {
                 "6º A": 0,
-                "6º B": 0,
-                "7º A": 0,
-                "7º B": 0
+                "6º B": 0
             };
 
             const qtdNotasPorTurma = {
                 "6º A": 0,
-                "6º B": 0,
-                "7º A": 0,
-                "7º B": 0
+                "6º B": 0
             };
 
             let totalAtividadesRealizadas = 0;
@@ -582,9 +631,7 @@ const FractaDB = (() => {
 
             const mediaPorTurma = {
                 "6º A": qtdNotasPorTurma["6º A"] > 0 ? (somaNotasPorTurma["6º A"] / qtdNotasPorTurma["6º A"]).toFixed(1) : "0.0",
-                "6º B": qtdNotasPorTurma["6º B"] > 0 ? (somaNotasPorTurma["6º B"] / qtdNotasPorTurma["6º B"]).toFixed(1) : "0.0",
-                "7º A": qtdNotasPorTurma["7º A"] > 0 ? (somaNotasPorTurma["7º A"] / qtdNotasPorTurma["7º A"]).toFixed(1) : "0.0",
-                "7º B": qtdNotasPorTurma["7º B"] > 0 ? (somaNotasPorTurma["7º B"] / qtdNotasPorTurma["7º B"]).toFixed(1) : "0.0"
+                "6º B": qtdNotasPorTurma["6º B"] > 0 ? (somaNotasPorTurma["6º B"] / qtdNotasPorTurma["6º B"]).toFixed(1) : "0.0"
             };
 
             const porcentagemMediaAcertos = somaTotalQuestoes > 0 
@@ -614,10 +661,7 @@ const FractaDB = (() => {
             if (!aluno) return null;
 
             let historico = aluno.historico_atividades;
-            if (!historico || historico.length === 0) {
-                historico = gerarHistoricoInicial(aluno.id, aluno.turma || "6º A");
-                aluno.historico_atividades = historico;
-            }
+            if (!Array.isArray(historico)) historico = [];
             const atividadesRealizadas = historico.length;
             const atividadesConcluidas = historico.filter(h => h.concluida).length;
 
@@ -719,6 +763,7 @@ const FractaDB = (() => {
                 atividadesRealizadas,
                 atividadesConcluidas,
                 mediaGeral,
+                media_geral: mediaGeral,
                 porcentagemAcertos,
                 totalAcertos: somaAcertos,
                 totalErros: somaErros,

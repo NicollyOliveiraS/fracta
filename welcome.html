@@ -364,7 +364,7 @@
 
             <div class="anim-hidden delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-12">
                 <a href="templates/cadastro.html" class="btn-shimmer w-full sm:w-auto px-8 py-4 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl transition shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40 hover:-translate-y-0.5 text-center">
-                    🚀 Começar Gratuitamente
+                    Começar Gratuitamente
                 </a>
                 <a href="#planos" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder hover:border-brand-500/50 text-slate-700 dark:text-slate-200 font-semibold rounded-xl transition text-center shadow-sm hover:-translate-y-0.5">
                     Ver Planos & Preços
@@ -684,9 +684,9 @@
                         </ul>
                     </div>
 
-                    <a href="templates/cadastro.html" id="btnAssinarProWelcome" class="btn-shimmer w-full mt-8 py-3.5 px-4 bg-brand-500 hover:bg-brand-600 text-white font-bold text-center rounded-xl transition shadow-lg shadow-brand-500/25 block">
+                    <button type="button" onclick="mostrarModalIndisponivel()" id="btnAssinarProWelcome" class="btn-shimmer w-full mt-8 py-3.5 px-4 bg-brand-500 hover:bg-brand-600 text-white font-bold text-center rounded-xl transition shadow-lg shadow-brand-500/25 block cursor-pointer">
                         Assinar Aluno PRO
-                    </a>
+                    </button>
                 </div>
 
                 <!-- PLANO 3: ESCOLA & PROFESSORES -->
@@ -726,9 +726,7 @@
                         </ul>
                     </div>
 
-                    <a href="templates/cadastro.html" class="w-full mt-8 py-3.5 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-center rounded-xl transition block">
-                        Contratar para Escola
-                    </a>
+                    <button type="button" onclick="mostrarModalIndisponivel()" class="w-full mt-8 py-3.5 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-center rounded-xl transition block cursor-pointer">Contratar para Escola</button>
                 </div>
 
             </div>
@@ -753,7 +751,7 @@
                         <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center font-bold text-white">L</div>
                         <div>
                             <p class="text-sm font-bold text-slate-900 dark:text-white">Lucas Mendes</p>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">Aluno do 7º Ano</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Aluno do 6º Ano</p>
                         </div>
                     </div>
                 </div>
@@ -1046,24 +1044,36 @@
         }
 
         // Ativação direta para usuário autenticado que assina via Boas-Vindas & Planos
-        const btnAssinarProWelcome = document.getElementById('btnAssinarProWelcome');
-        if (btnAssinarProWelcome) {
-            btnAssinarProWelcome.addEventListener('click', (e) => {
-                const u = localStorage.getItem('usuario');
-                if (u) {
-                    e.preventDefault();
-                    localStorage.setItem('fracta_assinatura_ativa', 'true');
-                    localStorage.setItem('fracta_plano', 'pro');
-                    try {
-                        let obj = JSON.parse(u);
-                        obj.plano = 'pro';
-                        obj.assinante = true;
-                        localStorage.setItem('usuario', JSON.stringify(obj));
-                    } catch(err) {}
-                    alert('🎉 Parabéns! Sua assinatura Aluno PRO foi ativada com sucesso! Todos os capítulos da trilha agora estão liberados.');
-                    window.location.href = 'templates/atividade.html';
-                }
-            });
+    </script>
+    <!-- Modal Função Indisponível no Momento -->
+    <div id="modalIndisponivel" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-darkcard border border-amber-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center relative animate-scale-up">
+            <button onclick="fecharModalIndisponivel()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="w-16 h-16 rounded-2xl bg-amber-500/10 text-[#C56E33] flex items-center justify-center mx-auto mb-4 border border-amber-500/20">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+            </div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
+                Aviso da Plataforma
+            </span>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-3">
+                Função Indisponível no Momento
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                A contratação e assinatura de planos ainda não está liberada na plataforma. Em breve novos conteúdos e planos serão disponibilizados para todos os estudantes!
+            </p>
+            <button onclick="fecharModalIndisponivel()" class="mt-6 w-full py-3 bg-[#C56E33] hover:bg-[#a95a26] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-md">
+                Entendido
+            </button>
+        </div>
+    </div>
+    <script>
+        function mostrarModalIndisponivel() {
+            document.getElementById('modalIndisponivel').classList.remove('hidden');
+        }
+        function fecharModalIndisponivel() {
+            document.getElementById('modalIndisponivel').classList.add('hidden');
         }
     </script>
 </body>

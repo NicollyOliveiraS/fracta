@@ -120,58 +120,46 @@
         }
     </style>
 </head>
-<body class="bg-gray-100 dark:bg-darkbg text-gray-800 dark:text-slate-100 min-h-screen antialiased flex flex-col transition-colors duration-200">
+<body class="bg-gray-100 dark:bg-darkbg text-gray-800 dark:text-slate-100 min-h-screen antialiased flex flex-col transition-colors duration-200 overflow-x-hidden">
 
-    <header class="bg-white dark:bg-darkcard border-b border-gray-200 dark:border-darkborder sticky top-0 z-50 shadow-sm backdrop-blur-md bg-white/90 dark:bg-darkcard/90">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-10">
+    
+    
+    
+    
+    
+    <header class="bg-white/90 dark:bg-darkcard/90 border-b border-gray-200 dark:border-darkborder sticky top-0 z-50 shadow-sm backdrop-blur-md transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <div class="flex items-center">
                 <a href="../index.html" class="flex items-center gap-3 group">
-                    <img src="../img/logo.png" alt="Logo Fracta" class="w-32 sm:w-36 h-auto object-contain">
+                    <img src="../img/logo.png" alt="Logo Fracta" class="w-28 sm:w-36 h-auto object-contain">
                 </a>
-
-               
             </div>
 
-            <div class="flex items-center gap-3 sm:gap-5">
-                <button id="themeToggle" class="p-2 text-gray-400 hover:text-amber-600 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition" title="Alternar tema">
-                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21m8.966-8.966h-2.25m-13.5 0h-2.25m15.364-6.364l-1.591 1.591M6.758 17.242l-1.591 1.591m0-13.5l1.591 1.591m12.728 12.728l1.591 1.591M12 18a6 6 0 100-12 6 6 0 000 12z"/></svg>
-                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
-                </button>
-
-                <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button id="themeToggle" onclick="window.alternarTema(event)" class="p-2 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkbg text-gray-600 dark:text-slate-300 hover:text-[#C56E33] dark:hover:text-[#C56E33] transition shadow-sm cursor-pointer" title="Alternar Modo Escuro / Claro">
+                    <svg class="w-5 h-5 hidden dark:block text-amber-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg class="w-5 h-5 block dark:hidden text-slate-700 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                     </svg>
                 </button>
-                
-                <div class="hidden sm:block h-6 w-[1px] bg-gray-200 dark:bg-darkborder"></div>
 
-                <div class="flex items-center gap-4">
-                    <a href="conta.html" class="flex items-center gap-3 group">
-                        <div id="avatarUsuario" class="w-9 h-9 rounded-xl bg-purple-700 dark:bg-purple-600 flex items-center justify-center text-white font-semibold text-sm transition-transform group-hover:scale-105">A</div>
-                        <div class="hidden sm:block text-left">
-                            <p id="nomeUsuarioHeader" class="text-sm font-semibold text-gray-800 dark:text-slate-100 leading-none mb-0.5 truncate max-w-[100px]">Administrador</p>
-                            <p class="text-xs text-purple-600 dark:text-purple-400 leading-none font-semibold">Painel Adm</p>
-                        </div>
-                    </a>
-                    <a href="login.html">
-                        <button class="btnSair ml-2 p-2 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50/50 dark:hover:bg-red-950/30 transition hidden sm:block" title="Sair da conta">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
-                            </svg>
-                        </button>
-                    </a>
-                </div>
+                <button type="button" class="btnSair inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkbg text-sm font-semibold text-gray-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 hover:border-red-300 dark:hover:border-red-800 transition" title="Sair da conta">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+                    </svg>
+                    Sair
+                </button>
             </div>
         </div>
 
-        <!-- Mobile nav -->
-        <nav id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard px-6 py-4 space-y-1">
-            
-            <hr class="my-2 border-gray-100 dark:border-darkborder">
-            <a href="login.html" class="block px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition">Sair</a>
-        </nav>
     </header>
+
+
+
+
+
 
     <main class="flex-1 max-w-7xl mx-auto px-6 py-10 w-full">
 
@@ -284,12 +272,7 @@
                         <div class="bg-gray-50 dark:bg-slate-800/60 p-1.5 rounded-lg border border-gray-100 dark:border-darkborder text-center">
                             <span class="font-bold text-gray-500 dark:text-slate-400">6º B:</span> <span id="qtd6B" class="font-extrabold text-[#C56E33]">--</span>
                         </div>
-                        <div class="bg-gray-50 dark:bg-slate-800/60 p-1.5 rounded-lg border border-gray-100 dark:border-darkborder text-center">
-                            <span class="font-bold text-gray-500 dark:text-slate-400">7º A:</span> <span id="qtd7A" class="font-extrabold text-[#C56E33]">--</span>
-                        </div>
-                        <div class="bg-gray-50 dark:bg-slate-800/60 p-1.5 rounded-lg border border-gray-100 dark:border-darkborder text-center">
-                            <span class="font-bold text-gray-500 dark:text-slate-400">7º B:</span> <span id="qtd7B" class="font-extrabold text-[#C56E33]">--</span>
-                        </div>
+                        
                     </div>
                 </div>
 
@@ -308,12 +291,7 @@
                         <div class="bg-purple-50/50 dark:bg-purple-950/20 p-1.5 rounded-lg border border-purple-100 dark:border-purple-900/30 text-center">
                             <span class="font-bold text-gray-500 dark:text-slate-400">6º B:</span> <span id="med6B" class="font-extrabold text-purple-600 dark:text-purple-400">--</span>
                         </div>
-                        <div class="bg-purple-50/50 dark:bg-purple-950/20 p-1.5 rounded-lg border border-purple-100 dark:border-purple-900/30 text-center">
-                            <span class="font-bold text-gray-500 dark:text-slate-400">7º A:</span> <span id="med7A" class="font-extrabold text-purple-600 dark:text-purple-400">--</span>
-                        </div>
-                        <div class="bg-purple-50/50 dark:bg-purple-950/20 p-1.5 rounded-lg border border-purple-100 dark:border-purple-900/30 text-center">
-                            <span class="font-bold text-gray-500 dark:text-slate-400">7º B:</span> <span id="med7B" class="font-extrabold text-purple-600 dark:text-purple-400">--</span>
-                        </div>
+                        
                     </div>
                 </div>
 
@@ -348,7 +326,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-[#C56E33]"></span>
                                 Alunos por turma
                             </h3>
-                            <p class="text-xs text-gray-400 dark:text-slate-400 mt-0.5">Distribuição real dos alunos cadastrados em 6º A, 6º B, 7º A e 7º B.</p>
+                            <p class="text-xs text-gray-400 dark:text-slate-400 mt-0.5">Distribuição real dos alunos cadastrados em 6º A e 6º B.</p>
                         </div>
                         <span class="text-xs font-extrabold bg-[#C56E33]/10 text-[#C56E33] px-2.5 py-1 rounded-lg">Dados Reais</span>
                     </div>
@@ -365,7 +343,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
                                 Média Geral por Turma
                             </h3>
-                            <p class="text-xs text-gray-400 dark:text-slate-400 mt-0.5">Aproveitamento médio das atividades nas turmas de 6º e 7º ano.</p>
+                            <p class="text-xs text-gray-400 dark:text-slate-400 mt-0.5">Aproveitamento médio das atividades nas turmas de 6º ano.</p>
                         </div>
                         <span class="text-xs font-extrabold bg-purple-500/10 text-purple-600 px-2.5 py-1 rounded-lg">Escala 0 a 10</span>
                     </div>
@@ -399,9 +377,7 @@
                                 <button class="btn-filtro-turma px-3 py-1.5 rounded-lg transition bg-[#C56E33] text-white shadow-sm" data-turma="todos">Todas</button>
                                 <button class="btn-filtro-turma px-3 py-1.5 rounded-lg transition text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white" data-turma="6º A">6º A</button>
                                 <button class="btn-filtro-turma px-3 py-1.5 rounded-lg transition text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white" data-turma="6º B">6º B</button>
-                                <button class="btn-filtro-turma px-3 py-1.5 rounded-lg transition text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white" data-turma="7º A">7º A</button>
-                                <button class="btn-filtro-turma px-3 py-1.5 rounded-lg transition text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white" data-turma="7º B">7º B</button>
-                            </div>
+                                </div>
 
                             <div class="relative">
                                 <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
@@ -562,9 +538,7 @@
                         <select id="modalSelectTurma" class="bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-darkborder rounded-lg px-2 py-1 text-xs font-bold text-[#C56E33] outline-none cursor-pointer">
                             <option value="6º A">6º A</option>
                             <option value="6º B">6º B</option>
-                            <option value="7º A">7º A</option>
-                            <option value="7º B">7º B</option>
-                        </select>
+                            </select>
                     </div>
                     <button id="btnFecharModalDesempenho" class="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 transition">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -708,15 +682,6 @@
             const iconRefresh = document.querySelector("#iconRefresh");
             const statusServidor = document.querySelector("#statusServidor");
 
-            // Mobile menu toggle
-            const mobileMenuBtn = document.querySelector("#mobileMenuBtn");
-            const mobileMenu = document.querySelector("#mobileMenu");
-            if (mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener("click", () => {
-                    mobileMenu.classList.toggle("hidden");
-                });
-            }
-
             let todosUsuarios = [];
             let idParaExcluir = null;
             let filtroTurmaAtual = "todos";
@@ -771,22 +736,12 @@
 
                 const qtd6A = document.querySelector("#qtd6A");
                 const qtd6B = document.querySelector("#qtd6B");
-                const qtd7A = document.querySelector("#qtd7A");
-                const qtd7B = document.querySelector("#qtd7B");
                 if (qtd6A) qtd6A.textContent = metricas.contagemPorTurma["6º A"] || 0;
                 if (qtd6B) qtd6B.textContent = metricas.contagemPorTurma["6º B"] || 0;
-                if (qtd7A) qtd7A.textContent = metricas.contagemPorTurma["7º A"] || 0;
-                if (qtd7B) qtd7B.textContent = metricas.contagemPorTurma["7º B"] || 0;
-
                 const med6A = document.querySelector("#med6A");
                 const med6B = document.querySelector("#med6B");
-                const med7A = document.querySelector("#med7A");
-                const med7B = document.querySelector("#med7B");
                 if (med6A) med6A.textContent = metricas.mediaPorTurma["6º A"] || "0.0";
                 if (med6B) med6B.textContent = metricas.mediaPorTurma["6º B"] || "0.0";
-                if (med7A) med7A.textContent = metricas.mediaPorTurma["7º A"] || "0.0";
-                if (med7B) med7B.textContent = metricas.mediaPorTurma["7º B"] || "0.0";
-
                 const cardTotalAtividades = document.querySelector("#cardTotalAtividades");
                 if (cardTotalAtividades) cardTotalAtividades.textContent = metricas.totalAtividadesRealizadas;
 
@@ -802,14 +757,12 @@
                     chartAlunosPorTurma = new Chart(ctx, {
                         type: "bar",
                         data: {
-                            labels: ["6º A", "6º B", "7º A", "7º B"],
+                            labels: ["6º A", "6º B"],
                             datasets: [{
                                 label: "Total de Alunos",
                                 data: [
                                     metricas.contagemPorTurma["6º A"] || 0,
-                                    metricas.contagemPorTurma["6º B"] || 0,
-                                    metricas.contagemPorTurma["7º A"] || 0,
-                                    metricas.contagemPorTurma["7º B"] || 0
+                                    metricas.contagemPorTurma["6º B"] || 0
                                 ],
                                 backgroundColor: [
                                     "rgba(197, 110, 51, 0.85)",
@@ -877,14 +830,12 @@
                     chartMediasPorTurma = new Chart(ctxM, {
                         type: "bar",
                         data: {
-                            labels: ["6º A", "6º B", "7º A", "7º B"],
+                            labels: ["6º A", "6º B"],
                             datasets: [{
                                 label: "Média das Notas",
                                 data: [
                                     parseFloat(metricas.mediaPorTurma["6º A"] || 0),
-                                    parseFloat(metricas.mediaPorTurma["6º B"] || 0),
-                                    parseFloat(metricas.mediaPorTurma["7º A"] || 0),
-                                    parseFloat(metricas.mediaPorTurma["7º B"] || 0)
+                                    parseFloat(metricas.mediaPorTurma["6º B"] || 0)
                                 ],
                                 backgroundColor: "rgba(124, 58, 237, 0.8)",
                                 borderColor: "#7C3AED",
@@ -1202,7 +1153,7 @@
                                 <td class="p-2.5 font-bold">${h.titulo_atividade || `Capítulo ${h.id_capitulo}`}</td>
                                 <td class="p-2.5 font-extrabold text-[#C56E33]">${h.nota} / 10</td>
                                 <td class="p-2.5"><span class="text-emerald-600 font-bold">${h.acertos}</span> acertos / <span class="text-red-500 font-bold">${h.erros}</span> erros</td>
-                                <td class="p-2.5">${h.concluida ? '<span class="text-xs font-bold text-emerald-600">✓ Concluído</span>' : '<span class="text-xs text-amber-500">Em andamento</span>'}</td>
+                                <td class="p-2.5">${h.concluida ? '<span class="text-xs font-bold text-emerald-600">Concluído</span>' : '<span class="text-xs text-amber-500">Em andamento</span>'}</td>
                                 <td class="p-2.5 text-gray-400">${dataFmt}</td>
                             `;
                             historicoCorpo.appendChild(tr);
@@ -1510,5 +1461,7 @@
             }
         });
     </script>
+
+
 </body>
 </html>

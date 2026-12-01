@@ -1,4 +1,4 @@
-﻿const fs = require('fs');
+const fs = require('fs');
 const path = require('path');
 
 // 1. FIX CONQUISTAS MISSING ITEMS
@@ -58,68 +58,80 @@ const pages = [
 ];
 
 const genHeader = (isIndex, navCurrent) => `
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm backdrop-blur-md bg-white/90">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-10">
+    <header class="bg-white/90 dark:bg-darkcard/90 border-b border-gray-200 dark:border-darkborder sticky top-0 z-50 shadow-sm backdrop-blur-md transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4 sm:gap-10">
                 <a href="${isIndex ? 'index.html' : '../index.html'}" class="flex items-center gap-3 group">
-                    <img src="${isIndex ? 'img/image__1_-removebg-preview.png' : '../img/image__1_-removebg-preview.png'}" alt="Logo Fracta" class="w-24 h-auto object-contain mix-blend-multiply">
+                    <img src="${isIndex ? 'img/logo.png' : '../img/logo.png'}" alt="Logo Fracta" class="w-28 sm:w-36 h-auto object-contain">
                 </a>
 
                 <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium">
-                    <a href="${isIndex ? 'index.html' : '../index.html'}" class="px-4 py-2 ${navCurrent === 'inicio' ? 'text-[#C56E33] bg-[#C56E33]/5' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'} rounded-lg transition">Início</a>
-                    <a href="${isIndex ? 'templates/progresso.html' : 'progresso.html'}" class="px-4 py-2 ${navCurrent === 'progresso' ? 'text-[#C56E33] bg-[#C56E33]/5' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'} rounded-lg transition">Progresso</a>
-                    <a href="${isIndex ? 'templates/conquistas.html' : 'conquistas.html'}" class="px-4 py-2 ${navCurrent === 'conquistas' ? 'text-[#C56E33] bg-[#C56E33]/5' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'} rounded-lg transition">Conquistas</a>
-                    <a href="${isIndex ? 'templates/configuracao.html' : 'configuracao.html'}" class="px-4 py-2 ${navCurrent === 'config' ? 'text-[#C56E33] bg-[#C56E33]/5' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'} rounded-lg transition">Configuração</a>
-                    <a href="${isIndex ? 'templates/ajuda.html' : 'ajuda.html'}" class="px-4 py-2 ${navCurrent === 'ajuda' ? 'text-[#C56E33] bg-[#C56E33]/5' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'} rounded-lg transition">Ajuda</a>
+                    <a href="${isIndex ? 'index.html' : '../index.html'}" class="px-4 py-2 ${navCurrent === 'inicio' ? 'text-[#C56E33] bg-[#C56E33]/10 font-semibold' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800'} rounded-lg transition">Início</a>
+                    <a href="https://jogo-revisado.vercel.app/" class="px-4 py-2 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Jogos</a>
+                    <a href="${isIndex ? 'templates/progresso.html' : 'progresso.html'}" class="px-4 py-2 ${navCurrent === 'progresso' ? 'text-[#C56E33] bg-[#C56E33]/10 font-semibold' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800'} rounded-lg transition">Progresso</a>
+                    <a href="${isIndex ? 'templates/conquistas.html' : 'conquistas.html'}" class="px-4 py-2 ${navCurrent === 'conquistas' ? 'text-[#C56E33] bg-[#C56E33]/10 font-semibold' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800'} rounded-lg transition">Conquistas</a>
+                    <a href="${isIndex ? 'templates/configuracao.html' : 'configuracao.html'}" class="px-4 py-2 ${navCurrent === 'config' ? 'text-[#C56E33] bg-[#C56E33]/10 font-semibold' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800'} rounded-lg transition">Configuração</a>
+                    <a href="${isIndex ? 'templates/ajuda.html' : 'ajuda.html'}" class="px-4 py-2 ${navCurrent === 'ajuda' ? 'text-[#C56E33] bg-[#C56E33]/10 font-semibold' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800'} rounded-lg transition">Ajuda</a>
                 </nav>
             </div>
 
-            <div class="flex items-center gap-3 sm:gap-4">
-                <a href="${isIndex ? 'templates/conta.html' : 'conta.html'}" class="flex items-center gap-3 group">
-                    <div class="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-white font-semibold text-sm transition-transform group-hover:scale-105">U</div>
-                </a>
-                
-                <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button id="themeToggle" onclick="window.alternarTema(event)" class="p-2 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkbg text-gray-600 dark:text-slate-300 hover:text-[#C56E33] dark:hover:text-[#C56E33] transition shadow-sm cursor-pointer" title="Alternar Modo Escuro / Claro">
+                    <svg class="w-5 h-5 hidden dark:block text-amber-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg class="w-5 h-5 block dark:hidden text-slate-700 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                </button>
+
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition" title="Menu de Navegação">
+                    <svg class="w-6 h-6 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
                     </svg>
                 </button>
+
+                <a href="${isIndex ? 'templates/conta.html' : 'conta.html'}" class="flex items-center gap-3 group">
+                    <div id="avatarUsuario" class="w-9 h-9 rounded-xl bg-slate-800 dark:bg-brand-500 flex items-center justify-center text-white font-semibold text-sm transition-transform group-hover:scale-105 overflow-hidden">U</div>
+                </a>
             </div>
         </div>
 
-        <nav id="mobileMenu" class="hidden md:hidden border-t border-gray-200 bg-white px-6 py-4 space-y-1">
-            <a href="${isIndex ? 'index.html' : '../index.html'}" class="block px-4 py-2.5 text-sm font-medium ${navCurrent === 'inicio' ? 'text-[#C56E33] bg-[#C56E33]/5' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'} rounded-lg">Início</a>
-            <a href="${isIndex ? 'templates/progresso.html' : 'progresso.html'}" class="block px-4 py-2.5 text-sm font-medium ${navCurrent === 'progresso' ? 'text-[#C56E33] bg-[#C56E33]/5' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'} rounded-lg transition">Progresso</a>
-            <a href="${isIndex ? 'templates/conquistas.html' : 'conquistas.html'}" class="block px-4 py-2.5 text-sm font-medium ${navCurrent === 'conquistas' ? 'text-[#C56E33] bg-[#C56E33]/5' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'} rounded-lg transition">Conquistas</a>
-            <a href="${isIndex ? 'templates/configuracao.html' : 'configuracao.html'}" class="block px-4 py-2.5 text-sm font-medium ${navCurrent === 'config' ? 'text-[#C56E33] bg-[#C56E33]/5' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'} rounded-lg transition">Configuração</a>
-            <a href="${isIndex ? 'templates/ajuda.html' : 'ajuda.html'}" class="block px-4 py-2.5 text-sm font-medium ${navCurrent === 'ajuda' ? 'text-[#C56E33] bg-[#C56E33]/5' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'} rounded-lg transition">Ajuda</a>
+        <nav id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard px-4 sm:px-6 py-4 space-y-1">
+            <a href="${isIndex ? 'index.html' : '../index.html'}" class="block px-4 py-2.5 text-sm font-medium ${navCurrent === 'inicio' ? 'text-[#C56E33] bg-[#C56E33]/10 font-semibold' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'} rounded-lg">Início</a>
+            <a href="https://jogo-revisado.vercel.app/" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white rounded-lg transition">Jogos</a>
+            <a href="${isIndex ? 'templates/progresso.html' : 'progresso.html'}" class="block px-4 py-2.5 text-sm font-medium ${navCurrent === 'progresso' ? 'text-[#C56E33] bg-[#C56E33]/10 font-semibold' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'} rounded-lg transition">Progresso</a>
+            <a href="${isIndex ? 'templates/conquistas.html' : 'conquistas.html'}" class="block px-4 py-2.5 text-sm font-medium ${navCurrent === 'conquistas' ? 'text-[#C56E33] bg-[#C56E33]/10 font-semibold' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'} rounded-lg transition">Conquistas</a>
+            <a href="${isIndex ? 'templates/configuracao.html' : 'configuracao.html'}" class="block px-4 py-2.5 text-sm font-medium ${navCurrent === 'config' ? 'text-[#C56E33] bg-[#C56E33]/10 font-semibold' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'} rounded-lg transition">Configuração</a>
+            <a href="${isIndex ? 'templates/ajuda.html' : 'ajuda.html'}" class="block px-4 py-2.5 text-sm font-medium ${navCurrent === 'ajuda' ? 'text-[#C56E33] bg-[#C56E33]/10 font-semibold' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'} rounded-lg transition">Ajuda</a>
+            <hr class="my-2 border-gray-100 dark:border-darkborder">
+            <a href="${isIndex ? 'templates/login.html' : 'login.html'}" class="block px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition">Sair</a>
         </nav>
     </header>
 `;
 
 // Also add a little JS snippet to the end of body to handle mobileMenuBtn if not present
-const mobileMenuScript = `
-    <script>
-        const _mbBtn = document.querySelector('#mobileMenuBtn');
-        const _mMenu = document.querySelector('#mobileMenu');
-        if (_mbBtn && _mMenu) {
-            _mbBtn.addEventListener('click', () => _mMenu.classList.toggle('hidden'));
-        }
-    </script>
-</body>
-`;
+const mobileMenuScript = "";
 
 pages.forEach(p => {
     const pPath = path.join('d:/fracta', p.file);
     if (!fs.existsSync(pPath)) return;
     let html = fs.readFileSync(pPath, 'utf8');
 
-    // Make sure body has flex flex-col min-h-screen
-    html = html.replace(/<body([^>]*)>/, (match, p1) => {
-        let classes = p1;
-        if (!classes.includes('min-h-screen')) classes += ' min-h-screen';
-        if (!classes.includes('flex')) classes += ' flex flex-col';
-        return `<body${classes}>`;
+    // Ensure body has flex flex-col min-h-screen overflow-x-hidden inside class=""
+    html = html.replace(/<body([^>]*)>/, (match, attrs) => {
+        // Extract existing class content
+        const classMatch = attrs.match(/class="([^"]*)"/);
+        if (classMatch) {
+            let cls = classMatch[1];
+            if (!cls.includes('min-h-screen')) cls += ' min-h-screen';
+            if (!cls.includes('flex')) cls += ' flex flex-col';
+            if (!cls.includes('overflow-x-hidden')) cls += ' overflow-x-hidden';
+            const newAttrs = attrs.replace(/class="[^"]*"/, `class="${cls}"`);
+            return `<body${newAttrs}>`;
+        } else {
+            return `<body${attrs} class="min-h-screen flex flex-col overflow-x-hidden">`;
+        }
     });
 
     // Replace header

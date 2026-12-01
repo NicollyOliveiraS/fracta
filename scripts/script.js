@@ -1,7 +1,16 @@
 // Conexão exclusiva com a API e o banco de dados da Vercel
 const API_URL = "https://backend-tcc-tv2u.vercel.app";
 
-// Gerenciamento de Tema Escuro / Claro
+// Gerenciamento Global de Tema Escuro / Claro
+window.alternarTema = function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.stopPropagation) e.stopPropagation();
+    const ehDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('tema', ehDark ? 'dark' : 'light');
+    console.log('[FRACTA] Tema alternado para:', ehDark ? 'dark' : 'light');
+    return ehDark;
+};
+
 function aplicarTema() {
     const paginaAtual = window.location.pathname.split("/").pop() || "index.html";
     const paginasSemDark = ["login.html", "cadastro.html", "esqueci-senha.html"];
@@ -45,10 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const btnTema = document.querySelectorAll("#themeToggle, .btnAlternarTema");
     btnTema.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const ehDark = document.documentElement.classList.toggle("dark");
-            localStorage.setItem("tema", ehDark ? "dark" : "light");
-        });
+        btn.onclick = window.alternarTema;
     });
 
     const mobileMenuBtn = document.querySelector("#mobileMenuBtn");
@@ -224,9 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         const padroes = [
                             { id: 1, nome: "Pedro", email: "pedro@gmail.com", tipo_usuario: "professor", turma: null, ano_escolar: null, avatar: "avatar-1" },
                             { id: 2, nome: "Beatriz Sousa de Andrade", email: "beatriz.hater@yahoo.com", tipo_usuario: "aluno", turma: "6º A", ano_escolar: "6º ano", avatar: "avatar-2" },
-                            { id: 3, nome: "Nicolly", email: "nicolly.oliveira@gmail.com", tipo_usuario: "aluno", turma: "6º B", ano_escolar: "6º ano", avatar: "avatar-3" },
-                            { id: 4, nome: "Nicolly Oliveira", email: "nicolly.oliveira.senai1@gmail.com", tipo_usuario: "aluno", turma: "7º A", ano_escolar: "7º ano", avatar: "avatar-4" },
-                            { id: 5, nome: "Nicolly Oliveira Santos", email: "nicolly.santos8@portalsesisp.org", tipo_usuario: "aluno", turma: "7º B", ano_escolar: "7º ano", avatar: "avatar-5" }
+                            { id: 3, nome: "Nicolly", email: "nicolly.oliveira@gmail.com", tipo_usuario: "aluno", turma: "6º B", ano_escolar: "6º ano", avatar: "avatar-3" }
                         ];
                         const match = padroes.find(p => p.email.toLowerCase() === emailLower);
                         if (match) {
@@ -344,7 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const botao = document.querySelector("#btnCadastrar");
 
             if (tipoUsuario === "aluno" && (!turma || turma === "")) {
-                exibirMensagem("#mensagemCadastro", "Por favor, selecione uma turma válida para o aluno (6º A, 6º B, 7º A ou 7º B).");
+                exibirMensagem("#mensagemCadastro", "Por favor, selecione uma turma válida para o aluno (6º A ou 6º B).");
                 return;
             }
 

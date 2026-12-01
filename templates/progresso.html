@@ -374,12 +374,12 @@
             }).join('');
         }
 
-        function preencherCards(historico) {
+        function preencherCards(historico, diasAtivos) {
             var total     = historico.length;
             var concl     = historico.filter(function(h) { return h.concluida; }).length;
             var soma      = historico.reduce(function(s,h) { return s + Number(h.nota||0); }, 0);
             var media     = total > 0 ? (soma / total).toFixed(1) : '0.0';
-            var seq       = calcularSequencia(historico);
+            var seq       = diasAtivos !== null && Number.isFinite(Number(diasAtivos)) ? Number(diasAtivos) : calcularSequencia(historico);
 
             var elMedia   = document.getElementById('cardMediaGeral');
             var elConc    = document.getElementById('cardConcluidas');
@@ -405,7 +405,11 @@
                     if (sess && sess.historico_atividades) historico = sess.historico_atividades;
                 } catch(e) {}
             }
-            preencherCards(historico);
+            var diasAtivos = null;
+            if (window.FractaDB && window.FractaDB.obterDiasAtivos) {
+                diasAtivos = await window.FractaDB.obterDiasAtivos();
+            }
+            preencherCards(historico, diasAtivos);
             renderizarGrafico(historico);
         }
         carregarEstatisticas();
@@ -417,45 +421,80 @@
             var todosApi = [];
             try {
                 var r = await fetch(API + '/usuarios');
-                if (r.ok) todosApi = await r.json();
+                if (r.ok) {
+                    var respostaUsuarios = await r.json();
+                    todosApi = Array.isArray(respostaUsuarios)
+                        ? respostaUsuarios
+                        : (respostaUsuarios && Array.isArray(respostaUsuarios.usuarios) ? respostaUsuarios.usuarios : []);
+                }
             } catch (e) {}
 
-            // ── PASSO 2: achar EU na lista para pegar minha turma ────────────
-            var euNaLista = todosApi.find(function (u) { return ehMesmoUsuario(u); });
-
-            // Se não veio da API, tenta FractaDB
-            if ((!euNaLista || !euNaLista.turma) && window.FractaDB) {
+            // Se o endpoint de usuários estiver vazio, o ranking do banco também fornece os alunos.
+            if (todosApi.length === 0) {
                 try {
-                    var dbLista = window.FractaDB.obterUsuarios();
-                    euNaLista = dbLista.find(function (u) { return ehMesmoUsuario(u); }) || euNaLista;
+                    var respostaRankingGeral = await fetch(API + '/ranking');
+                    if (respostaRankingGeral.ok) {
+                        var rankingGeral = await respostaRankingGeral.json();
+                        if (Array.isArray(rankingGeral)) {
+                            todosApi = rankingGeral.map(function (aluno) {
+                                return {
+                                    ...aluno,
+                                    tipo_usuario: 'aluno',
+                                    media_geral: aluno.media
+                                };
+                            });
+                        }
+                    }
                 } catch (e) {}
             }
 
-            var minhaTurma = (euNaLista && euNaLista.turma) || (eu && eu.turma) || null;
-
-            if (!minhaTurma) {
-                podio.innerHTML = '<div class="text-sm text-gray-400 text-center py-6">Turma n\u00e3o identificada no cadastro.</div>';
-                document.getElementById('listaRankingContainer').innerHTML = '';
-                return;
+            // Se a API estiver indisponível ou vazia, usa a lista local sincronizada.
+            if (todosApi.length === 0 && window.FractaDB) {
+                try {
+                    todosApi = window.FractaDB.obterUsuarios();
+                } catch (e) {}
             }
+
+            // ── PASSO 2: achar EU na lista para pegar minha turma ────────────
+            var euNaLista = todosApi.find(function (u) { return ehMesmoUsuario(u); });
+            var minhaTurma = (euNaLista && euNaLista.turma) || (eu && eu.turma) || null;
 
             // ── PASSO 3: filtrar SOMENTE alunos da MINHA turma ───────────────
             var alunosDaTurma = todosApi.filter(function (u) {
                 var tipo = (u.tipo_usuario || '').toLowerCase();
                 if (tipo === 'professor' || tipo === 'admin' || tipo === 'adm') return false;
-                return (u.turma || '').trim() === minhaTurma.trim();
+                return !minhaTurma || (u.turma || '').trim() === minhaTurma.trim();
             });
 
-            // Fallback FractaDB se API não trouxe nada
             if (alunosDaTurma.length === 0 && window.FractaDB) {
                 try {
                     alunosDaTurma = window.FractaDB.obterUsuarios().filter(function (u) {
                         var tipo = (u.tipo_usuario || '').toLowerCase();
                         if (tipo === 'professor' || tipo === 'admin' || tipo === 'adm') return false;
-                        return (u.turma || '').trim() === minhaTurma.trim();
+                        return !minhaTurma || (u.turma || '').trim() === minhaTurma.trim();
                     });
                 } catch (e) {}
             }
+
+            if (!minhaTurma) {
+                var tituloRanking = document.getElementById('rankingTitulo');
+                var badgeTurma = document.getElementById('rankingBadgeTurma');
+                if (tituloRanking) tituloRanking.textContent = 'Ranking dos Alunos';
+                if (badgeTurma) badgeTurma.textContent = 'Todas as turmas';
+            }
+
+            // As notas oficiais vêm das tentativas persistidas no banco de dados.
+            var pontuacoesApi = [];
+            try {
+                var rotaRanking = minhaTurma
+                    ? '/ranking/' + encodeURIComponent(minhaTurma)
+                    : '/ranking';
+                var respostaPontuacoes = await fetch(API + rotaRanking);
+                if (respostaPontuacoes.ok) {
+                    var dadosPontuacoes = await respostaPontuacoes.json();
+                    if (Array.isArray(dadosPontuacoes)) pontuacoesApi = dadosPontuacoes;
+                }
+            } catch (e) {}
 
             // ── PASSO 4: calcular pontuação (historico do FractaDB) ──────────
             var dbTodos = [];
@@ -469,9 +508,16 @@
                         || String(u.id) === String(aluno.id);
                 });
                 var hist = (local && local.historico_atividades) || [];
+                var registroPontuacao = pontuacoesApi.find(function (registro) {
+                    return String(registro.id) === String(aluno.id);
+                });
+                var valorApi = registroPontuacao
+                    ? registroPontuacao.media
+                    : (aluno.media_geral !== undefined ? aluno.media_geral : aluno.pontuacao);
+                var mediaApi = Number(valorApi);
                 return {
                     nome:   primeiroNome(aluno.nome),
-                    pts:    mediaDasNotas(hist),
+                    pts:    Number.isFinite(mediaApi) ? mediaApi : mediaDasNotas(hist),
                     avatar: aluno.avatar || (local && local.avatar) || 'avatar-1',
                     isSelf: ehMesmoUsuario(aluno)
                 };
@@ -481,11 +527,11 @@
 
             if (ranking.length === 0) {
                 podio.innerHTML = '<div class="text-sm text-gray-400 text-center py-6">Nenhum aluno encontrado na turma ' + minhaTurma + '.</div>';
-                document.getElementById('listaRankingContainer').innerHTML = '';
+                document.getElementById('listaRankingContainer').innerHTML = '<div class="text-sm text-gray-400 text-center py-4">Nenhum usuário disponível para exibir.</div>';
                 return;
             }
 
-            renderizarRanking(ranking, minhaTurma);
+            renderizarRanking(ranking, minhaTurma || 'Todas as turmas');
         }
 
         carregarRanking();

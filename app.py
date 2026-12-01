@@ -1,11 +1,37 @@
 import sqlite3
 import os
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from flask import Flask, request, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 DB_PATH = os.path.join(os.path.dirname(__file__), "fracta.db")
+FUSO_HORARIO_ATIVIDADE = timezone(timedelta(hours=-3))
+
+def contar_dias_ativos(datas_atividade):
+    """Conta dias seguidos com atividade, considerando hoje ou ontem como último dia."""
+    datas = set()
+    for valor in datas_atividade:
+        if not valor:
+            continue
+        try:
+            data = datetime.fromisoformat(str(valor).replace("Z", "+00:00"))
+            if data.tzinfo is None:
+                data = data.replace(tzinfo=timezone.utc)
+            datas.add(data.astimezone(FUSO_HORARIO_ATIVIDADE).date())
+        except (TypeError, ValueError):
+            continue
+
+    hoje = datetime.now(FUSO_HORARIO_ATIVIDADE).date()
+    inicio = hoje if hoje in datas else hoje - timedelta(days=1)
+    if inicio not in datas:
+        return 0
+
+    sequencia = 0
+    while inicio in datas:
+        sequencia += 1
+        inicio -= timedelta(days=1)
+    return sequencia
 
 def get_db():
     conn = sqlite3.connect(DB_PATH)
@@ -85,9 +111,7 @@ def init_db():
     # Inserir turmas padrão
     turmas_iniciais = [
         ("6º A", "6º ano"),
-        ("6º B", "6º ano"),
-        ("7º A", "7º ano"),
-        ("7º B", "7º ano")
+        ("6º B", "6º ano")
     ]
     for nome, ano in turmas_iniciais:
         cursor.execute("INSERT OR IGNORE INTO turmas (nome, ano_escolar) VALUES (?, ?)", (nome, ano))
@@ -98,9 +122,7 @@ def init_db():
         usuarios_seed = [
             ("Pedro", "pedro@gmail.com", generate_password_hash("123456"), "professor", None, None, "2026-05-29T18:24:01Z"),
             ("Beatriz Sousa de Andrade", "beatriz.hater@yahoo.com", generate_password_hash("123456"), "aluno", "6º A", "6º ano", "2026-08-28T18:41:12Z"),
-            ("Nicolly", "nicolly.oliveira@gmail.com", generate_password_hash("123456"), "aluno", "6º B", "6º ano", "2026-09-05T18:29:31Z"),
-            ("Nicolly Oliveira", "nicolly.oliveira.senai1@gmail.com", generate_password_hash("123456"), "aluno", "7º A", "7º ano", "2026-09-18T16:43:31Z"),
-            ("Nicolly Oliveira Santos", "nicolly.santos8@portalsesisp.org", generate_password_hash("123456"), "aluno", "7º B", "7º ano", "2026-09-18T18:04:43Z")
+            ("Nicolly", "nicolly.oliveira@gmail.com", generate_password_hash("123456"), "aluno", "6º B", "6º ano", "2026-09-05T18:29:31Z")
         ]
         for u in usuarios_seed:
             cursor.execute("""
@@ -165,6 +187,47 @@ def listar_usuarios():
     ORDER BY id ASC
     """)
     usuarios = [dict(row) for row in cursor.fetchall()]
+
+    cursor.execute("""
+        SELECT id_aluno, id_capitulo, titulo_capitulo, ano, turma, acertos,
+               erros, total_questoes, nota, porcentagem, concluida, tentativas, data
+        FROM atividades_desempenho
+        ORDER BY data ASC, id ASC
+    """)
+    historicos = {}
+    for row in cursor.fetchall():
+        atividade = dict(row)
+        id_aluno = atividade.pop("id_aluno")
+        atividade["id_atividade"] = atividade.pop("id_capitulo")
+        atividade["titulo_atividade"] = atividade.pop("titulo_capitulo")
+        atividade["concluida"] = bool(atividade["concluida"])
+        historicos.setdefault(id_aluno, []).append(atividade)
+
+    for usuario in usuarios:
+        historico = historicos.get(usuario["id"], [])
+        melhores_por_capitulo = {}
+        for atividade in historico:
+            capitulo = atividade["id_atividade"]
+            atual = melhores_por_capitulo.get(capitulo)
+            if atual is None or atividade["nota"] > atual["nota"]:
+                melhores_por_capitulo[capitulo] = atividade
+
+        melhores = list(melhores_por_capitulo.values())
+        notas = [float(atividade["nota"] or 0) for atividade in melhores]
+        media = round(sum(notas) / len(notas), 1) if notas else 0.0
+        progresso = [False] * 5
+        for atividade in historico:
+            indice = int(atividade["id_atividade"]) - 1
+            if atividade["concluida"] and 0 <= indice < len(progresso):
+                progresso[indice] = True
+
+        usuario["historico_atividades"] = historico
+        usuario["progresso"] = progresso
+        usuario["media_geral"] = media
+        usuario["pontuacao"] = media
+        usuario["total_atividades"] = len(historico)
+        usuario["capitulos_concluidos"] = sum(1 for atividade in melhores if atividade["concluida"])
+
     conn.close()
     return jsonify(usuarios)
 
@@ -181,9 +244,9 @@ def criar_usuario():
         return jsonify({"erro": "Nome, e-mail e senha são obrigatórios"}), 400
 
     if tipo_usuario == "aluno":
-        if not turma or turma not in ["6º A", "6º B", "7º A", "7º B"]:
-            return jsonify({"erro": "Turma é obrigatória para alunos (6º A, 6º B, 7º A ou 7º B)"}), 400
-        ano_escolar = "7º ano" if "7" in turma else "6º ano"
+        if not turma or turma not in ["6º A", "6º B"]:
+            return jsonify({"erro": "Turma é obrigatória para alunos (6º A ou 6º B)"}), 400
+        ano_escolar = "6º ano"
     elif tipo_usuario == "professor":
         codigo_acesso = dados.get("codigo_acesso", "")
         if codigo_acesso != "fr4ct4@399":
@@ -282,9 +345,7 @@ def login():
         }
     }), 200
 
-AVATARES_VALIDOS = [
-    f"avatar-{i}" for i in range(1, 17)
-]
+AVATARES_VALIDOS = [f"avatar-{i}" for i in range(1, 6)]
 
 def verificar_e_conceder_conquistas(cursor, id_aluno):
     conquistas_ganhas = []
@@ -356,12 +417,14 @@ def verificar_e_conceder_conquistas(cursor, id_aluno):
 
 @app.route("/avatares", methods=["GET"])
 def listar_avatares():
-    return jsonify({
-        "avatares": [
-            {"id": f"avatar-{i}", "nome": f"Avatar {i}", "caminho": f"img/avatares/avatar-{i}.svg"}
-            for i in range(1, 17)
-        ]
-    })
+    personagens = [
+        {"id": "avatar-1", "nome": "Silas", "titulo": "A Toupeira Exploradora", "caminho": "img/avatares/avatar-1.svg"},
+        {"id": "avatar-2", "nome": "Bento", "titulo": "O Castor Construtor", "caminho": "img/avatares/avatar-2.svg"},
+        {"id": "avatar-3", "nome": "Clarice", "titulo": "A Doninha Sábia", "caminho": "img/avatares/avatar-3.svg"},
+        {"id": "avatar-4", "nome": "Martim", "titulo": "O Texugo Curioso", "caminho": "img/avatares/avatar-4.svg"},
+        {"id": "avatar-5", "nome": "Tadeu", "titulo": "O Tatu Aventureiro", "caminho": "img/avatares/avatar-5.svg"}
+    ]
+    return jsonify({"avatares": personagens})
 
 @app.route("/usuarios/<int:id_usuario>", methods=["GET"])
 def obter_usuario(id_usuario):
@@ -398,6 +461,7 @@ def obter_usuario(id_usuario):
     dados_usuario["media_geral"] = media_geral
     dados_usuario["total_atividades"] = len(atividades)
     dados_usuario["capitulos_concluidos"] = len([v for v in melhores_por_cap.values() if v["concluida"] == 1])
+    dados_usuario["dias_ativos"] = contar_dias_ativos(a.get("data") for a in atividades)
     dados_usuario["conquistas"] = conquistas
 
     return jsonify(dados_usuario)
@@ -431,11 +495,11 @@ def atualizar_turma_usuario(id_usuario):
     dados = request.get_json(silent=True) or {}
     nova_turma = dados.get("turma", "").strip()
 
-    turmas_validas = ["6º A", "6º B", "7º A", "7º B"]
+    turmas_validas = ["6º A", "6º B"]
     if not nova_turma or nova_turma not in turmas_validas:
-        return jsonify({"erro": "Turma inválida. Escolha entre 6º A, 6º B, 7º A ou 7º B."}), 400
+        return jsonify({"erro": "Turma inválida. Escolha entre 6º A ou 6º B."}), 400
 
-    ano_escolar = "7º ano" if "7" in nova_turma else "6º ano"
+    ano_escolar = "6º ano"
 
     conn = get_db()
     cursor = conn.cursor()
@@ -552,7 +616,7 @@ def registrar_atividade():
         return jsonify({"erro": "Aluno não encontrado"}), 404
 
     turma = aluno["turma"] or "6º A"
-    ano = aluno["ano_escolar"] or ("7º ano" if "7" in turma else "6º ano")
+    ano = aluno["ano_escolar"] or "6º ano"
     erros = max(0, total_questoes - acertos)
     nota = round((acertos / total_questoes) * 10, 1)
     porcentagem = round((acertos / total_questoes) * 100)
@@ -592,6 +656,9 @@ def registrar_atividade():
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (id_aluno, id_capitulo, titulo_capitulo, ano, turma, tentativas, acertos, erros, total_questoes, nota, porcentagem, concluida, data_iso))
 
+    cursor.execute("SELECT data FROM atividades_desempenho WHERE id_aluno = ?", (id_aluno,))
+    dias_ativos = contar_dias_ativos(row["data"] for row in cursor.fetchall())
+
     # Verifica e desbloqueia conquistas automaticamente no backend
     novas_conquistas = verificar_e_conceder_conquistas(cursor, id_aluno)
 
@@ -604,20 +671,28 @@ def registrar_atividade():
         "porcentagem": porcentagem,
         "aprovado": bool(aprovado_nesta),
         "concluida": bool(concluida),
+        "dias_ativos": dias_ativos,
         "tentativas": tentativas,
         "novas_conquistas": novas_conquistas
     }), 201
 
-@app.route("/ranking/<turma>", methods=["GET"])
-def ranking_turma(turma):
+@app.route("/ranking", methods=["GET"])
+@app.route("/ranking/<path:turma>", methods=["GET"])
+def ranking_turma(turma=None):
     conn = get_db()
     cursor = conn.cursor()
 
-    # Busca alunos da turma
-    cursor.execute("""
-        SELECT id, nome, turma, avatar FROM usuarios
-        WHERE tipo_usuario = 'aluno' AND turma = ?
-    """, (turma,))
+    # Sem turma, retorna todos os alunos; com turma, limita o ranking à classe.
+    if turma:
+        cursor.execute("""
+            SELECT id, nome, turma, avatar FROM usuarios
+            WHERE tipo_usuario = 'aluno' AND turma = ?
+        """, (turma,))
+    else:
+        cursor.execute("""
+            SELECT id, nome, turma, avatar FROM usuarios
+            WHERE tipo_usuario = 'aluno'
+        """)
     alunos = [dict(row) for row in cursor.fetchall()]
 
     resultado = []
@@ -664,9 +739,9 @@ def obter_desempenho():
     atividades = [dict(row) for row in cursor.fetchall()]
     conn.close()
 
-    contagem_turmas = {"6º A": 0, "6º B": 0, "7º A": 0, "7º B": 0}
-    soma_notas_turmas = {"6º A": 0, "6º B": 0, "7º A": 0, "7º B": 0}
-    qtd_notas_turmas = {"6º A": 0, "6º B": 0, "7º A": 0, "7º B": 0}
+    contagem_turmas = {"6º A": 0, "6º B": 0}
+    soma_notas_turmas = {"6º A": 0, "6º B": 0}
+    qtd_notas_turmas = {"6º A": 0, "6º B": 0}
 
     for al in alunos:
         t = al.get("turma") or "6º A"

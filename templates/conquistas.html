@@ -42,69 +42,70 @@
         .animate-fade-in-scale { animation: fadeInScale 0.35s ease-out both; }
     </style>
 </head>
-<body class="bg-gray-100 dark:bg-darkbg text-gray-800 dark:text-slate-100 min-h-screen antialiased flex flex-col transition-colors duration-200">
+<body class="bg-gray-100 dark:bg-darkbg text-gray-800 dark:text-slate-100 min-h-screen antialiased flex flex-col transition-colors duration-200 overflow-x-hidden">
 
-    <header class="bg-white dark:bg-darkcard border-b border-gray-200 dark:border-darkborder sticky top-0 z-50 shadow-sm backdrop-blur-md bg-white/90 dark:bg-darkcard/90">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-10">
+    
+    
+    
+    
+    
+    
+    <header class="bg-white/90 dark:bg-darkcard/90 border-b border-gray-200 dark:border-darkborder sticky top-0 z-50 shadow-sm backdrop-blur-md transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4 sm:gap-10">
                 <a href="../index.html" class="flex items-center gap-3 group">
-                    <img src="../img/logo.png" alt="Logo Fracta" class="w-32 sm:w-36 h-auto object-contain">
+                    <img src="../img/logo.png" alt="Logo Fracta" class="w-28 sm:w-36 h-auto object-contain">
                 </a>
 
                 <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium">
-                    <a href="../index.html" class="px-4 py-2 text-gray-500 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Início</a>
-                    <a href="https://jogo-revisado.vercel.app/" class="px-4 py-2 text-gray-500 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Jogos</a>
-                    <a href="progresso.html" class="px-4 py-2 text-gray-500 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Progresso</a>
-                    <a href="conquistas.html" class="px-4 py-2 text-[#C56E33] bg-[#C56E33]/10 rounded-lg transition font-semibold">Conquistas</a>
-                    <a href="configuracao.html" class="px-4 py-2 text-gray-500 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Configuração</a>
+                    <a href="../index.html" class="px-4 py-2 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Início</a>
+                    <a href="https://jogo-revisado.vercel.app/" class="px-4 py-2 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Jogos</a>
+                    <a href="progresso.html" class="px-4 py-2 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Progresso</a>
+                    <a href="conquistas.html" class="px-4 py-2 text-[#C56E33] bg-[#C56E33]/10 font-semibold rounded-lg transition">Conquistas</a>
+                    <a href="configuracao.html" class="px-4 py-2 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Configuração</a>
+                    <a href="ajuda.html" class="px-4 py-2 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Ajuda</a>
                 </nav>
             </div>
 
-            <div class="flex items-center gap-3 sm:gap-5">
-                <button id="themeToggle" class="p-2 text-gray-400 hover:text-amber-600 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition" title="Alternar tema">
-                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21m8.966-8.966h-2.25m-13.5 0h-2.25m15.364-6.364l-1.591 1.591M6.758 17.242l-1.591 1.591m0-13.5l1.591 1.591m12.728 12.728l1.591 1.591M12 18a6 6 0 100-12 6 6 0 000 12z"/></svg>
-                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button id="themeToggle" onclick="window.alternarTema(event)" class="p-2 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkbg text-gray-600 dark:text-slate-300 hover:text-[#C56E33] dark:hover:text-[#C56E33] transition shadow-sm cursor-pointer" title="Alternar Modo Escuro / Claro">
+                    <svg class="w-5 h-5 hidden dark:block text-amber-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg class="w-5 h-5 block dark:hidden text-slate-700 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
                 </button>
 
-                <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition" title="Menu de Navegação">
+                    <svg class="w-6 h-6 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
                     </svg>
                 </button>
-                
-                <div class="hidden sm:block h-6 w-[1px] bg-gray-200 dark:bg-darkborder"></div>
 
-                <div class="flex items-center gap-4">
-                    <a href="conta.html" class="flex items-center gap-3 group">
-                        <div id="avatarUsuario" class="w-9 h-9 rounded-xl bg-slate-800 dark:bg-slate-700 flex items-center justify-center text-white font-semibold text-sm transition-transform group-hover:scale-105 overflow-hidden">U</div>
-                        <div class="hidden sm:block text-left">
-                            <p id="nomeUsuarioHeader" class="text-sm font-semibold text-gray-800 dark:text-slate-100 leading-none mb-0.5 truncate max-w-[100px]">Usuário</p>
-                            <p class="text-xs text-gray-400 dark:text-slate-400 leading-none">Estudante</p>
-                        </div>
-                    </a>
-                    <a href="login.html">
-                        <button class="btnSair ml-2 p-2 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50/50 dark:hover:bg-red-950/30 transition hidden sm:block" title="Sair da conta">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
-                            </svg>
-                        </button>
-                    </a>
-                </div>
+                <a href="conta.html" class="flex items-center gap-3 group">
+                    <div id="avatarUsuario" class="w-9 h-9 rounded-xl bg-slate-800 dark:bg-brand-500 flex items-center justify-center text-white font-semibold text-sm transition-transform group-hover:scale-105 overflow-hidden">U</div>
+                </a>
             </div>
         </div>
 
-        <!-- Mobile nav -->
-        <nav id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard px-6 py-4 space-y-1">
-            <a href="../index.html" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg">Início</a>
-            <a href="atividade.html" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Trilha</a>
-            <a href="https://jogo-revisado.vercel.app/" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Jogos</a>
-            <a href="progresso.html" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Progresso</a>
-            <a href="conquistas.html" class="block px-4 py-2.5 text-sm font-medium text-[#C56E33] bg-[#C56E33]/10 rounded-lg transition font-semibold">Conquistas</a>
-            <a href="configuracao.html" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition">Configuração</a>
+        <nav id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard px-4 sm:px-6 py-4 space-y-1">
+            <a href="../index.html" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white rounded-lg">Início</a>
+            <a href="https://jogo-revisado.vercel.app/" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white rounded-lg transition">Jogos</a>
+            <a href="progresso.html" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white rounded-lg transition">Progresso</a>
+            <a href="conquistas.html" class="block px-4 py-2.5 text-sm font-medium text-[#C56E33] bg-[#C56E33]/10 font-semibold rounded-lg transition">Conquistas</a>
+            <a href="configuracao.html" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white rounded-lg transition">Configuração</a>
+            <a href="ajuda.html" class="block px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white rounded-lg transition">Ajuda</a>
             <hr class="my-2 border-gray-100 dark:border-darkborder">
-            <a href="login.html" class="block px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition">Sair</a>
+            <a href="login.html" class="block px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition">Sair</a>
         </nav>
     </header>
+
+
+
+
+
+
 
     <main class="flex-1 max-w-7xl mx-auto px-6 py-10 w-full">
         <div class="mb-6 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-400 animate-fade-in-up">
@@ -123,8 +124,8 @@
                     <span class="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-wider block">Desbloqueadas</span>
                     <span id="contadorConquistas" class="text-xl font-extrabold text-[#C56E33]">0 / 6</span>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl">
-                    🏆
+                <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.504-1.125-1.125-1.125h-6.75A1.125 1.125 0 017.5 15.375V18.75m9 0h-9M3.75 6h16.5M3.75 6a2.25 2.25 0 00-2.25 2.25v2.25a3.75 3.75 0 003.75 3.75h.75m11.25-8.25a2.25 2.25 0 012.25 2.25v2.25a3.75 3.75 0 01-3.75 3.75h-.75m-9-6h10.5v4.5a5.25 5.25 0 01-10.5 0V6z"/></svg>
                 </div>
             </div>
         </div>
@@ -171,9 +172,108 @@
         </div>
     </footer>
 
+    
     <script src="../scripts/fracta-db.js"></script>
     <script src="../scripts/script.js"></script>
     <script>
+                const iconMap = {
+            'flag': '<svg class="w-8 h-8 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5"/></svg>',
+            'star': '<svg class="w-8 h-8 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
+            'check-badge': '<svg class="w-8 h-8 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>',
+            'map': '<svg class="w-8 h-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m0 0l3-3m-3 3l-3-3m12-3V15m0 0l3-3m-3 3l-3-3M3.375 3h17.25c.621 0 1.125.504 1.125 1.125v15.75c0 .621-.504 1.125-1.125 1.125H3.375A1.125 1.125 0 012.25 19.875V4.125C2.25 3.504 2.754 3 3.375 3z"/></svg>',
+            'trophy': '<svg class="w-8 h-8 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.504-1.125-1.125-1.125h-6.75A1.125 1.125 0 017.5 15.375V18.75m9 0h-9M3.75 6h16.5M3.75 6a2.25 2.25 0 00-2.25 2.25v2.25a3.75 3.75 0 003.75 3.75h.75m11.25-8.25a2.25 2.25 0 012.25 2.25v2.25a3.75 3.75 0 01-3.75 3.75h-.75m-9-6h10.5v4.5a5.25 5.25 0 01-10.5 0V6z"/></svg>',
+            'sparkles': '<svg class="w-8 h-8 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>',
+            'rocket': '<svg class="w-8 h-8 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.499 4.499 0 00-1.757 4.306 4.438 4.438 0 002.946-2.946 4.5 4.5 0 004.306-1.758c-1.336-.363-2.583-1.018-3.64-1.89-1.05-.88-1.85-2.008-2.31-3.25z"/></svg>',
+            'fire': '<svg class="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/></svg>'
+        };
+
+        function carregarConquistas() {
+            const grid = document.getElementById('gridConquistas');
+            const contador = document.getElementById('contadorConquistas');
+            if (!grid || !contador) return;
+
+            let usuario = null;
+            if (window.FractaDB) {
+                usuario = window.FractaDB.obterUsuarioLogado();
+            }
+            if (!usuario) {
+                try {
+                    usuario = JSON.parse(localStorage.getItem('usuario'));
+                } catch(e) {}
+            }
+
+            const usuarioId = usuario ? usuario.id : 1;
+            let listaConquistas = [];
+
+            if (window.FractaDB) {
+                try {
+                    const dados = window.FractaDB.obterDadosIndividuaisAluno(usuarioId);
+                    if (dados && dados.conquistas && dados.conquistas.length > 0) {
+                        listaConquistas = dados.conquistas;
+                    }
+                } catch(e) {
+                    console.error('Erro ao ler conquistas:', e);
+                }
+            }
+
+            if (!listaConquistas || listaConquistas.length === 0) {
+                listaConquistas = [
+                    { id: "primeiro_passo", nome: "Primeiros Passos", desc: "Realizou sua primeira atividade na plataforma", icone: "flag", desbloqueada: true },
+                    { id: "nota_maxima", nome: "Nota Máxima", desc: "Obteve nota 10 em um desafio de frações", icone: "star", desbloqueada: true },
+                    { id: "cem_porcento", nome: "100% Acertos", desc: "Acertou todas as questões de um capítulo", icone: "check-badge", desbloqueada: false },
+                    { id: "explorador_dedicado", nome: "Explorador da Trilha", desc: "Concluiu mais de 50% da trilha de frações", icone: "map", desbloqueada: false },
+                    { id: "mestre_supremo", nome: "Mestre das Frações", desc: "Completou todos os 5 capítulos da trilha de Silas", icone: "trophy", desbloqueada: false },
+                    { id: "estudante_focado", nome: "Estudante Focado", desc: "Realizou 3 ou mais atividades de estudo", icone: "sparkles", desbloqueada: false }
+                ];
+            }
+
+            const desbloqueadasCount = listaConquistas.filter(c => c.desbloqueada).length;
+            contador.textContent = desbloqueadasCount + ' / ' + listaConquistas.length;
+
+            grid.innerHTML = listaConquistas.map(c => {
+                const titulo = c.titulo || c.nome || 'Conquista';
+                const descricao = c.descricao || c.desc || '';
+                const icone = iconMap[c.icone] || iconMap[c.icone] || iconMap['trophy'];
+
+                if (c.desbloqueada) {
+                    const dataFmt = c.data_desbloqueio ? new Date(c.data_desbloqueio).toLocaleDateString('pt-BR') : 'Desbloqueado';
+                    return '<div class="bg-white dark:bg-darkcard p-5 sm:p-6 rounded-2xl border-2 border-[#C56E33] shadow-md flex flex-col items-center text-center hover:-translate-y-1 transition duration-300 relative overflow-hidden animate-fade-in-scale">'
+                        + '<div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#C56E33]/15 to-transparent rounded-full pointer-events-none"></div>'
+                        + '<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#C56E33]/10 text-3xl sm:text-4xl flex items-center justify-center mb-3 shadow-inner">'
+                        + icone
+                        + '</div>'
+                        + '<span class="text-sm sm:text-base font-bold text-gray-900 dark:text-white">' + titulo + '</span>'
+                        + '<p class="text-xs text-gray-500 dark:text-slate-400 mt-1.5 mb-4 leading-relaxed">' + descricao + '</p>'
+                        + '<div class="mt-auto flex items-center gap-1.5 text-xs font-bold text-[#C56E33] bg-[#C56E33]/10 px-3 py-1 rounded-full border border-[#C56E33]/30">'
+                        + '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>'
+                        + '<span>' + dataFmt + '</span>'
+                        + '</div>'
+                        + '</div>';
+                } else {
+                    return '<div class="bg-gray-50 dark:bg-slate-800/40 p-5 sm:p-6 rounded-2xl border border-gray-200 dark:border-darkborder flex flex-col items-center text-center opacity-70 select-none animate-fade-in-scale">'
+                        + '<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gray-200/50 dark:bg-slate-700/50 text-2xl sm:text-3xl flex items-center justify-center mb-3 grayscale">'
+                        + icone
+                        + '</div>'
+                        + '<span class="text-sm sm:text-base font-semibold text-gray-500 dark:text-slate-400">' + titulo + '</span>'
+                        + '<p class="text-xs text-gray-400 dark:text-slate-500 mt-1.5 mb-4 leading-relaxed">' + descricao + '</p>'
+                        + '<div class="mt-auto flex items-center gap-1.5 text-xs font-medium text-gray-400 dark:text-slate-500 bg-gray-100 dark:bg-slate-800 px-3 py-1 rounded-full border border-gray-200 dark:border-darkborder">'
+                        + '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>'
+                        + '<span>Bloqueada</span>'
+                        + '</div>'
+                        + '</div>';
+                }
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.FractaDB) {
+                window.FractaDB.init().then(carregarConquistas).catch(carregarConquistas);
+            } else {
+                carregarConquistas();
+            }
+        });
+    </script>
+<script>
         // Conexão exclusiva com a API e o banco de dados da Vercel
         const API_URL = "https://backend-tcc-tv2u.vercel.app";
 
@@ -221,12 +321,12 @@
             if (!listaConquistas || listaConquistas.length === 0) {
                 // Lista padrão fallback estruturada
                 listaConquistas = [
-                    { id: "primeiros_passos", titulo: "Primeiros Passos", descricao: "Conclua o primeiro capítulo da trilha", icone: "🚀", desbloqueada: false },
-                    { id: "mestre_divisao", titulo: "Mestre da Divisão", descricao: "Conclua 3 capítulos com aproveitamento superior a 70%", icone: "🎓", desbloqueada: false },
-                    { id: "rei_fracoes", titulo: "Rei das Frações", descricao: "Conclua todos os 5 capítulos da trilha", icone: "👑", desbloqueada: false },
-                    { id: "nota_maxima", titulo: "Nota Máxima", descricao: "Acerte 100% das questões de um capítulo de primeira tentativa", icone: "⭐", desbloqueada: false },
-                    { id: "sequencia_ouro", titulo: "Sequência de Ouro", descricao: "Pratique atividades por 7 dias seguidos", icone: "🔥", desbloqueada: false },
-                    { id: "persistente", titulo: "Estudante Persistente", descricao: "Refaça uma atividade e alcance a aprovação de 70%", icone: "🔁", desbloqueada: false }
+                    { id: "primeiros_passos", titulo: "Primeiros Passos", descricao: "Conclua o primeiro capítulo da trilha", icone: "rocket", desbloqueada: false },
+                    { id: "mestre_divisao", titulo: "Mestre da Divisão", descricao: "Conclua 3 capítulos com aproveitamento superior a 70%", icone: "check-badge", desbloqueada: false },
+                    { id: "rei_fracoes", titulo: "Rei das Frações", descricao: "Conclua todos os 5 capítulos da trilha", icone: "trophy", desbloqueada: false },
+                    { id: "nota_maxima", titulo: "Nota Máxima", descricao: "Acerte 100% das questões de um capítulo de primeira tentativa", icone: "star", desbloqueada: false },
+                    { id: "sequencia_ouro", titulo: "Sequência de Ouro", descricao: "Pratique atividades por 7 dias seguidos", icone: "fire", desbloqueada: false },
+                    { id: "persistente", titulo: "Estudante Persistente", descricao: "Refaça uma atividade e alcance a aprovação de 70%", icone: "sparkles", desbloqueada: false }
                 ];
             }
 
@@ -240,7 +340,7 @@
                         <div class="bg-white dark:bg-darkcard p-6 rounded-2xl border-2 border-[#C56E33] shadow-md flex flex-col items-center text-center hover:-translate-y-1 transition duration-300 relative overflow-hidden animate-fade-in-scale">
                             <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#C56E33]/15 to-transparent rounded-full pointer-events-none"></div>
                             <div class="w-16 h-16 rounded-2xl bg-[#C56E33]/10 text-4xl flex items-center justify-center mb-3 shadow-inner">
-                                ${c.icone || '🏆'}
+                                ${iconMap[c.icone] || iconMap['trophy']}
                             </div>
                             <span class="text-base font-bold text-gray-900 dark:text-white">${c.titulo}</span>
                             <p class="text-xs text-gray-500 dark:text-slate-400 mt-2 mb-4 leading-relaxed">${c.descricao}</p>
@@ -254,7 +354,7 @@
                     return `
                         <div class="bg-gray-50 dark:bg-slate-800/40 p-6 rounded-2xl border border-gray-200 dark:border-darkborder flex flex-col items-center text-center opacity-70 select-none animate-fade-in-scale">
                             <div class="w-16 h-16 rounded-2xl bg-gray-200/50 dark:bg-slate-700/50 text-3xl flex items-center justify-center mb-3 grayscale">
-                                ${c.icone || '🔒'}
+                                ${iconMap[c.icone] || iconMap['trophy']}
                             </div>
                             <span class="text-base font-semibold text-gray-500 dark:text-slate-400">${c.titulo}</span>
                             <p class="text-xs text-gray-400 dark:text-slate-500 mt-2 mb-4 leading-relaxed">${c.descricao}</p>
@@ -270,5 +370,7 @@
 
         document.addEventListener('DOMContentLoaded', carregarConquistas);
     </script>
+
+
 </body>
 </html>
