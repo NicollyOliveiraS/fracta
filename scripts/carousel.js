@@ -10,11 +10,11 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateDots(activeIndex) {
         dots.forEach((dot, idx) => {
             if (idx === activeIndex) {
-                dot.classList.remove('bg-gray-200');
+                dot.classList.remove('bg-gray-200', 'bg-gray-300', 'dark:bg-slate-700', 'w-2');
                 dot.classList.add('bg-[#C56E33]', 'w-4');
             } else {
                 dot.classList.remove('bg-[#C56E33]', 'w-4');
-                dot.classList.add('bg-gray-200');
+                dot.classList.add('bg-gray-300', 'dark:bg-slate-700', 'w-2');
             }
         });
     }
