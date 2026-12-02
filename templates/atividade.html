@@ -48,6 +48,13 @@
             background-repeat: no-repeat;
         }
 
+        /* No modo notebook/desktop, a imagem de fundo acompanha a rolagem da página */
+        @media (min-width: 768px) {
+            body::before {
+                position: absolute;
+            }
+        }
+
         /* Fundo no Modo Escuro */
         html.dark body,
         .dark body {
@@ -406,10 +413,6 @@
 
             <!-- CONTAINER DA TRILHA DE NÓDULOS EM ZIG-ZAG -->
             <div class="relative py-12 flex flex-col items-center space-y-12 sm:space-y-16 w-full" id="duoTrailContainer">
-                
-                <!-- Linha Tracejada Conectora de Fundo -->
-                <div class="absolute top-12 bottom-12 left-1/2 -translate-x-1/2 w-1 border-r-4 border-dashed border-amber-600/50 dark:border-amber-400/50 -z-0"></div>
-
                 <!-- OS NÓS SERÃO GERADOS DINAMICAMENTE NO JS COM DESLOCAMENTO EM ZIG-ZAG -->
             </div>
 
@@ -679,6 +682,10 @@
                     <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.504-1.125-1.125-1.125h-6.75c-.621 0-1.125.504-1.125 1.125v3.375m9 0h-9M9 9.75v3.375m6-3.375v3.375M6 6.75h12M6 6.75a3 3 0 01-3-3V3.75h18V3.75a3 3 0 01-3 3M6 6.75v.375a3.375 3.375 0 003.375 3.375h5.25A3.375 3.375 0 0018 7.125V6.75"/></svg>
                 </div>
                 <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-4">Você Concluiu o Mistério das Frações!</h1>
+
+                <div class="mb-5">
+                    <img src="../img/trilha/final.png" alt="Desafio Final — Silas e seus amigos" class="w-full max-h-56 object-cover rounded-2xl border border-slate-200 dark:border-darkborder shadow-md">
+                </div>
                 
                 <div class="bg-slate-50 dark:bg-darkbg p-5 rounded-2xl border border-slate-100 dark:border-darkborder text-left text-slate-700 dark:text-slate-300 text-xs leading-relaxed mb-6 space-y-3">
                     <p class="font-bold text-amber-700 dark:text-amber-400 text-sm flex items-center gap-2">
@@ -1466,26 +1473,7 @@ Agora, Silas sabe como interpretar mapas de exploração, porcentagens de escava
                 { x: 0,   class: 'translate-x-0' }                       // Desafio Final
             ];
 
-            // Renderiza estrada contínua sinuosa em SVG de fundo
-            container.innerHTML = `
-                <svg class="absolute inset-0 w-full h-full pointer-events-none -z-0 overflow-visible" viewBox="0 0 400 1080" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="roadGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#C56E33" stop-opacity="0.35"/>
-                            <stop offset="50%" stop-color="#C56E33" stop-opacity="0.5"/>
-                            <stop offset="100%" stop-color="#10B981" stop-opacity="0.4"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Leito da estrada contínua com curvas suaves conectando todas as etapas -->
-                    <path d="M 200 40 C 160 120, 200 160, 200 210 C 200 270, 248 310, 248 370 C 248 430, 200 480, 200 530 C 200 590, 152 640, 152 700 C 152 760, 200 810, 200 860 C 200 920, 200 970, 200 1020"
-                          fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"
-                          class="text-amber-200/70 dark:text-slate-800/80 transition-colors" />
-                    <!-- Linha central pontilhada da trilha gamificada -->
-                    <path d="M 200 40 C 160 120, 200 160, 200 210 C 200 270, 248 310, 248 370 C 248 430, 200 480, 200 530 C 200 590, 152 640, 152 700 C 152 760, 200 810, 200 860 C 200 920, 200 970, 200 1020"
-                          fill="none" stroke="#C56E33" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round" vector-effect="non-scaling-stroke"
-                          class="opacity-70 dark:opacity-90" />
-                </svg>
-            `;
+            container.innerHTML = '';
 
             let proximoNivelIndex = capitulosConcluidos.findIndex(c => c === false);
             if (proximoNivelIndex === -1) proximoNivelIndex = 4;
@@ -1598,8 +1586,8 @@ Agora, Silas sabe como interpretar mapas de exploração, porcentagens de escava
             finalWrapper.className = `relative z-10 flex flex-col items-center ${nodeOffsets[6].class} mt-4`;
             
             let finalClass = podeAcessarFinal
-                ? 'duo-node duo-node-completed w-24 h-24 sm:w-28 sm:h-28 rounded-3xl flex flex-col items-center justify-center text-4xl shadow-xl'
-                : 'duo-node duo-node-locked w-24 h-24 sm:w-28 sm:h-28 rounded-3xl flex flex-col items-center justify-center text-4xl';
+                ? 'duo-node duo-node-completed w-24 h-24 sm:w-28 sm:h-28 rounded-3xl flex flex-col items-center justify-center text-4xl shadow-xl relative overflow-hidden group'
+                : 'duo-node duo-node-locked w-24 h-24 sm:w-28 sm:h-28 rounded-3xl flex flex-col items-center justify-center text-4xl relative overflow-hidden group';
 
             finalWrapper.innerHTML = `
                 <div class="relative">
@@ -1609,10 +1597,10 @@ Agora, Silas sabe como interpretar mapas de exploração, porcentagens de escava
                             PRO
                         </span>
                     ` : ''}
-                    <button onclick="${podeAcessarFinal ? 'mostrarTela(\'telaFinal\')' : 'clicarNoDesafioFinal()'}" class="${finalClass}">
-                        <span>${ICONS.trophy}</span>
+                    <button onclick="${podeAcessarFinal ? 'mostrarTela(\'telaFinal\')' : 'clicarNoDesafioFinal()'}" class="${finalClass}" title="Desafio Final">
+                        <img src="../img/trilha/final.png" alt="Desafio Final" class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110 ${!podeAcessarFinal ? 'grayscale contrast-75 brightness-75' : ''}">
                     </button>
-                    <span class="absolute -top-3 -right-3 text-sm bg-amber-400 text-slate-900 rounded-full w-8 h-8 flex items-center justify-center font-bold shadow-md">
+                    <span class="absolute -top-3 -right-3 text-sm bg-amber-400 text-slate-900 rounded-full w-8 h-8 flex items-center justify-center font-bold shadow-md z-10">
                         ${ICONS.starBadge}
                     </span>
                 </div>
